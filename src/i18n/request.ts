@@ -4,10 +4,12 @@ import { routing } from "./routing";
 
 async function loadMessages(locale: string) {
   switch (locale) {
+    case "en":
+      return (await import("../messages/en.json")).default;
     case "fr":
       return (await import("../messages/fr.json")).default;
     default:
-      return (await import("../messages/en.json")).default;
+      throw new Error(`Unsupported locale: ${locale}`);
   }
 }
 
