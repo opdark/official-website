@@ -109,14 +109,13 @@ describe('Task 6: Locale Files', () => {
     expect(fr.metadata.description.length).toBeGreaterThan(0);
   });
 
-  it('root layout imports metadata from locale file (no hardcoded strings)', () => {
+  it('locale layout uses getTranslations for metadata (no hardcoded strings)', () => {
     const layout = fs.readFileSync(
-      path.join(ROOT, 'src/app/layout.tsx'),
+      path.join(ROOT, 'src/app/[locale]/layout.tsx'),
       'utf-8'
     );
-    expect(layout).toContain('@/messages/en.json');
-    expect(layout).toContain('messages.common.siteName');
-    expect(layout).toContain('messages.metadata.description');
-    expect(layout).not.toMatch(/title:\s*["'](?!messages)/);
+    expect(layout).toContain('getTranslations');
+    expect(layout).toContain('generateMetadata');
+    expect(layout).not.toContain('@/messages/en.json');
   });
 });

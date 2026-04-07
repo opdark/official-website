@@ -1,10 +1,20 @@
-import messages from "@/messages/en.json";
+import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 
-export default function ServicesPage() {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default function ServicesPage({ params }: Props) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations();
+
   return (
     <main>
       <h1 className="font-heading text-h1 font-bold text-opdark-navy">
-        {messages.pages.services}
+        {t("pages.services")}
       </h1>
     </main>
   );

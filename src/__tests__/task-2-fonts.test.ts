@@ -49,9 +49,9 @@ describe('Task 2: Self-Hosted Fonts', () => {
     expect(swapCount).toBe(3);
   });
 
-  it('root layout applies all three font CSS variable classes to <html>', () => {
+  it('locale layout applies all three font CSS variable classes to <html>', () => {
     const layout = fs.readFileSync(
-      path.join(ROOT, 'src/app/layout.tsx'),
+      path.join(ROOT, 'src/app/[locale]/layout.tsx'),
       'utf-8'
     );
     expect(layout).toContain('barlow.variable');
@@ -59,12 +59,12 @@ describe('Task 2: Self-Hosted Fonts', () => {
     expect(layout).toContain('jetbrainsMono.variable');
   });
 
-  it('root layout imports fonts from ./fonts', () => {
+  it('locale layout imports fonts from ../fonts', () => {
     const layout = fs.readFileSync(
-      path.join(ROOT, 'src/app/layout.tsx'),
+      path.join(ROOT, 'src/app/[locale]/layout.tsx'),
       'utf-8'
     );
-    expect(layout).toContain('from "./fonts"');
+    expect(layout).toContain('from "../fonts"');
   });
 
   it('fonts are in src/fonts/ not public/fonts/', () => {
