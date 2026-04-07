@@ -65,7 +65,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop nav links */}
-          <div className="hidden lg:flex lg:items-center lg:gap-6">
+          <div className="hidden lg:flex lg:items-center lg:gap-3 xl:gap-5">
             {navLinks.map(({ href, labelKey }) => {
               const active = isActive(href);
               return (
@@ -73,7 +73,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`font-body text-small py-1 ${
+                  className={`font-body text-small whitespace-nowrap py-1 ${
                     active
                       ? "font-semibold text-opdark-blue border-b-2 border-opdark-blue"
                       : "text-near-black hover:text-opdark-blue"
@@ -87,7 +87,7 @@ export function Navbar() {
             {/* CTA button */}
             <Link
               href="/contact"
-              className="bg-opdark-blue text-white rounded-lg px-6 py-3 font-body font-semibold min-h-[44px] flex items-center hover:bg-opdark-blue/90 active:scale-[0.98]"
+              className="bg-opdark-blue text-white rounded-lg px-5 py-2.5 font-body font-semibold text-small min-h-[44px] flex items-center whitespace-nowrap hover:bg-opdark-blue/90 active:scale-[0.98]"
             >
               {t("cta")}
             </Link>

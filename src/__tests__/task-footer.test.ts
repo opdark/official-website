@@ -162,7 +162,7 @@ describe("Story 1.4: Shared Layout — Footer", () => {
     });
 
     it("has pixel cross mark pattern overlay", () => {
-      expect(footer).toContain("opacity-5");
+      expect(footer).toContain("opacity-[0.03]");
       expect(footer).toContain("pointer-events-none");
     });
 

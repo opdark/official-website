@@ -116,7 +116,7 @@ export function MobileMenu({ isOpen, onClose, triggerRef }: MobileMenuProps) {
           href="/contact"
           onClick={onClose}
           tabIndex={isOpen ? 0 : -1}
-          className="block w-full text-center bg-opdark-blue text-white rounded-lg px-6 py-3 font-body font-semibold min-h-[44px] hover:bg-opdark-blue/90 active:scale-[0.98]"
+          className="block w-full text-center bg-opdark-blue text-white rounded-lg px-5 py-2.5 font-body font-semibold min-h-[44px] hover:bg-opdark-blue/90 active:scale-[0.98]"
         >
           {t("cta")}
         </Link>
