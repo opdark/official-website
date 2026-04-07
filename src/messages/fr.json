@@ -1,0 +1,16 @@
+{
+  "common": {
+    "siteName": "Opdark Digital World"
+  },
+  "metadata": {
+    "description": "Entreprise technologique à Takoradi, Ghana"
+  },
+  "pages": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "hireOurEngineers": "Engagez nos ingénieurs",
+    "buildWithUs": "Construisez avec nous",
+    "contact": "Contact"
+  }
+}
