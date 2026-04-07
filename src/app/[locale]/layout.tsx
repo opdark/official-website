@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { barlow, barlowCondensed, jetbrainsMono } from "../fonts";
+import { Navbar } from "@/components/layout/navbar";
 import "../globals.css";
 import type { Metadata } from "next";
 
@@ -41,7 +42,10 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${barlow.variable} ${barlowCondensed.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-body bg-frost-white text-near-black">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Navbar />
+          <main id="main-content">{children}</main>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
