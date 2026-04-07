@@ -28,6 +28,20 @@
     "buildWithUs": "Construisez avec nous",
     "contact": "Contact"
   },
+  "footer": {
+    "tagline": "Les Experts du Monde Numérique",
+    "ecosystem": "Opdark Digital World fait partie du Groupe Opdark — construire la prochaine génération d'entreprises en Afrique.",
+    "copyright": "© {year} Opdark Digital World. Tous droits réservés.",
+    "navigation": "Navigation du pied de page",
+    "contactTitle": "Contact",
+    "email": "info@opdark.com",
+    "location": "Takoradi, Région Occidentale, Ghana",
+    "socialTitle": "Suivez-nous",
+    "linkedin": "LinkedIn",
+    "twitter": "Twitter",
+    "github": "GitHub",
+    "instagram": "Instagram"
+  },
   "test": {
     "greeting": "Bonjour"
   }

@@ -28,6 +28,20 @@
     "buildWithUs": "Build With Us",
     "contact": "Contact"
   },
+  "footer": {
+    "tagline": "Experts of the Digital World",
+    "ecosystem": "Opdark Digital World is part of the Opdark Group — building Africa's next generation of businesses.",
+    "copyright": "© {year} Opdark Digital World. All rights reserved.",
+    "navigation": "Footer navigation",
+    "contactTitle": "Contact",
+    "email": "info@opdark.com",
+    "location": "Takoradi, Western Region, Ghana",
+    "socialTitle": "Follow Us",
+    "linkedin": "LinkedIn",
+    "twitter": "Twitter",
+    "github": "GitHub",
+    "instagram": "Instagram"
+  },
   "test": {
     "greeting": "Hello"
   }

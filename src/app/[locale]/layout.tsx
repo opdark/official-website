@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { barlow, barlowCondensed, jetbrainsMono } from "../fonts";
 import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 import "../globals.css";
 import type { Metadata } from "next";
 
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider>
           <Navbar />
           <main id="main-content">{children}</main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
