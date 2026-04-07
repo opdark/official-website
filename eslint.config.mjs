@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // CJS build scripts (run by Amplify CI, not part of the app)
+    "resolve-next-symlinks.js",
   ]),
 ]);
 

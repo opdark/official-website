@@ -29,9 +29,15 @@ export function Footer() {
           <div className="space-y-4">
             <Link
               href="/"
-              className="font-heading text-h3 font-bold text-white"
+              className="inline-block"
             >
-              Opdark
+              <img
+                src="/opdark-logo-full-white.svg"
+                alt="Opdark"
+                width={149}
+                height={18}
+                className="h-[18px] w-auto"
+              />
             </Link>
             <p className="text-opdark-blue-tint text-small">{t("tagline")}</p>
             <p className="text-warm-grey text-small">{t("ecosystem")}</p>

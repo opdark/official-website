@@ -31,12 +31,14 @@ describe('Task 1: Project Scaffold', () => {
     expect(css).toContain('@import "tailwindcss"');
   });
 
-  it('no boilerplate SVGs remain in public/', () => {
+  it('no Next.js boilerplate SVGs remain in public/', () => {
     const publicDir = path.join(ROOT, 'public');
     if (!fs.existsSync(publicDir)) return;
     const files = fs.readdirSync(publicDir);
-    const svgs = files.filter((f) => f.endsWith('.svg'));
-    expect(svgs).toEqual([]);
+    const boilerplate = files.filter(
+      (f) => f === 'next.svg' || f === 'vercel.svg'
+    );
+    expect(boilerplate).toEqual([]);
   });
 
   it('no tailwind.config.js or tailwind.config.ts exists', () => {

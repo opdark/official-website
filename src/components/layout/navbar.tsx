@@ -53,9 +53,15 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-heading text-h3 font-bold text-opdark-navy shrink-0"
+            className="shrink-0"
           >
-            Opdark
+            <img
+              src="/opdark-logo.svg"
+              alt="Opdark"
+              width={149}
+              height={18}
+              className="h-[18px] w-auto"
+            />
           </Link>
 
           {/* Desktop nav links */}
