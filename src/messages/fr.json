@@ -44,5 +44,8 @@
   },
   "test": {
     "greeting": "Bonjour"
+  },
+  "ui": {
+    "loading": "Chargement..."
   }
 }
