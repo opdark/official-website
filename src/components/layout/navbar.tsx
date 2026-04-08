@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageToggle } from "./language-toggle";
 import { MobileMenu } from "./mobile-menu";
@@ -48,14 +49,14 @@ export function Navbar() {
       >
         <nav
           aria-label={t("mainNavigation")}
-          className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3 lg:px-6"
+          className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3 xl:px-6"
         >
           {/* Logo */}
           <Link
             href="/"
             className="shrink-0"
           >
-            <img
+            <Image
               src="/opdark-logo.svg"
               alt="Opdark"
               width={149}
@@ -65,7 +66,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop nav links */}
-          <div className="hidden lg:flex lg:items-center lg:gap-3 xl:gap-5">
+          <div className="hidden xl:flex xl:items-center xl:gap-5">
             {navLinks.map(({ href, labelKey }) => {
               const active = isActive(href);
               return (
@@ -97,7 +98,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile: language toggle + hamburger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <LanguageToggle />
             <button
               ref={hamburgerRef}

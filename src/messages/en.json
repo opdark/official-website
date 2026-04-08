@@ -45,6 +45,15 @@
   "test": {
     "greeting": "Hello"
   },
+  "home": {
+    "hero": {
+      "tagline": "Experts of the Digital World",
+      "subheading": "We co-build products, train engineers, and transform businesses across Africa — powered by AI and driven by ownership.",
+      "ctaServices": "See Our Services",
+      "ctaHire": "Hire Our Engineers",
+      "ctaBuild": "Build With Us"
+    }
+  },
   "ui": {
     "loading": "Loading..."
   }

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { LanguageToggle } from "./language-toggle";
 import { navLinks } from "./nav-links";
@@ -31,7 +32,7 @@ export function Footer() {
               href="/"
               className="inline-block"
             >
-              <img
+              <Image
                 src="/opdark-logo-full-white.svg"
                 alt="Opdark"
                 width={149}

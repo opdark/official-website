@@ -220,9 +220,24 @@ describe("Task 7: i18n Routing Infrastructure", () => {
       "app/[locale]/contact/page.tsx",
     ];
 
-    it.each(pages)("%s uses useTranslations", (pagePath) => {
-      const content = fs.readFileSync(path.join(SRC, pagePath), "utf-8");
-      expect(content).toContain("useTranslations");
+    const pagesWithDirectTranslations = pages.filter(
+      (p) => p !== "app/[locale]/page.tsx"
+    );
+
+    it.each(pagesWithDirectTranslations)(
+      "%s uses useTranslations",
+      (pagePath) => {
+        const content = fs.readFileSync(path.join(SRC, pagePath), "utf-8");
+        expect(content).toContain("useTranslations");
+      }
+    );
+
+    it("homepage delegates translations to section components", () => {
+      const content = fs.readFileSync(
+        path.join(SRC, "app/[locale]/page.tsx"),
+        "utf-8"
+      );
+      expect(content).toContain("HeroSection");
     });
 
     it.each(pages)("%s calls setRequestLocale", (pagePath) => {

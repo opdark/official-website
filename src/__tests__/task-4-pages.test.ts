@@ -53,9 +53,9 @@ describe('Task 4: Placeholder Page Structure', () => {
     expect(content).not.toContain('@/messages/en.json');
   });
 
-  it('homepage uses siteName via useTranslations', () => {
+  it('homepage renders HeroSection component', () => {
     const home = fs.readFileSync(path.join(LOCALE, 'page.tsx'), 'utf-8');
-    expect(home).toContain('common.siteName');
+    expect(home).toContain('HeroSection');
   });
 
   it('no root-level page.tsx exists (all pages under [locale])', () => {

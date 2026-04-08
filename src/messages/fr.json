@@ -45,6 +45,15 @@
   "test": {
     "greeting": "Bonjour"
   },
+  "home": {
+    "hero": {
+      "tagline": "Experts du Monde Numérique",
+      "subheading": "Nous co-construisons des produits, formons des ingénieurs et transformons les entreprises à travers l'Afrique — propulsés par l'IA et guidés par l'appropriation.",
+      "ctaServices": "Voir nos services",
+      "ctaHire": "Recruter nos ingénieurs",
+      "ctaBuild": "Construire avec nous"
+    }
+  },
   "ui": {
     "loading": "Chargement..."
   }
