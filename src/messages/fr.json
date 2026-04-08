@@ -52,6 +52,117 @@
       "ctaServices": "Voir nos services",
       "ctaHire": "Recruter nos ingénieurs",
       "ctaBuild": "Construire avec nous"
+    },
+    "services": {
+      "label": "CE QUE NOUS FAISONS",
+      "heading": "La technologie au service de votre entreprise",
+      "softwareDelivery": {
+        "title": "Livraison logicielle",
+        "description": "Vous apportez l'idée. Nous co-construisons, livrons et supportons votre produit numérique — du concept au lancement et au-delà."
+      },
+      "digitalTransformation": {
+        "title": "Transformation numérique",
+        "description": "Encore en mode manuel ? Nous digitalisons entièrement votre entreprise — stratégie, systèmes, formation et accompagnement continu."
+      },
+      "consultations": {
+        "title": "Consultations",
+        "description": "Conseil technologique stratégique pour les équipes qui ont besoin d'expertise avant de construire ou d'acheter."
+      },
+      "corporateTraining": {
+        "title": "Formation en entreprise",
+        "description": "Montez en compétences votre équipe d'ingénieurs en développement assisté par l'IA, frameworks modernes et product thinking."
+      },
+      "processHeading": "Comment nous travaillons",
+      "steps": {
+        "discovery": "Découverte",
+        "design": "Conception",
+        "build": "Développement",
+        "test": "Tests",
+        "launch": "Lancement",
+        "support": "Support"
+      }
+    },
+    "whyOpdark": {
+      "label": "POURQUOI OPDARK",
+      "heading": "Pensé autrement. Conçu pour l'Afrique.",
+      "ownProduct": {
+        "title": "Nous portons votre produit",
+        "description": "Nous le construisons comme si c'était le nôtre. Nous portons la charge du produit pour que vous puissiez vous concentrer sur votre entreprise."
+      },
+      "valueFirst": {
+        "title": "La valeur d'abord",
+        "description": "Vous payez quand nous commençons à livrer de la valeur. Nous faisons nos preuves avant de demander un engagement."
+      },
+      "responseTime": {
+        "title": "Réponse en un jour ouvré",
+        "description": "Chaque demande reçoit une réponse en un jour ouvré. La réactivité prouve que nous respectons votre temps."
+      },
+      "africanFirst": {
+        "title": "Penser l'Afrique d'abord",
+        "description": "Nous partons des réalités africaines, pas de modèles importés. Nous comprenons l'infrastructure, la culture et les opportunités."
+      }
+    },
+    "workshop": {
+      "label": "DEPUIS NOTRE ATELIER",
+      "heading": "Ce que nous construisons",
+      "rentRight": {
+        "name": "RentRight",
+        "status": "En développement",
+        "description": "Une plateforme numérique de conformité locative pour propriétaires et locataires au Ghana. Le marché locatif ghanéen repose sur des réseaux de confiance et des processus informels — RentRight apporte de la structure sans perdre le contact humain."
+      },
+      "artisansPwa": {
+        "name": "Artisans PWA",
+        "status": "En développement",
+        "description": "Une place de marché connectant les artisans ghanéens aux clients à travers le pays. Les artisans du secteur informel ont besoin d'outils numériques conçus pour leur façon de travailler — pas de logiciels d'entreprise adaptés à la hâte."
+      },
+      "screenshotPlaceholder": "Capture d'écran à venir"
+    },
+    "flywheel": {
+      "heading": "Le moteur de talents Opdark",
+      "select": "Nous sélectionnons",
+      "train": "Nous formons",
+      "build": "Ils construisent",
+      "grow": "Ils progressent"
+    },
+    "culture": {
+      "label": "NOTRE CULTURE",
+      "heading": "Ce en quoi nous croyons",
+      "standoutLine": "Si vous n'êtes pas convaincu, ne livrez pas.",
+      "peopleFirst": {
+        "title": "Les personnes d'abord",
+        "description": "Votre bien-être passe avant tout délai ou profit."
+      },
+      "absoluteIntegrity": {
+        "title": "Intégrité absolue",
+        "description": "Faire ce qui est juste, même quand on est épuisé."
+      },
+      "excellence": {
+        "title": "L'excellence comme norme",
+        "description": "Le travail bâclé n'existe pas ici. Point final."
+      },
+      "buildForImpact": {
+        "title": "Construire pour l'impact",
+        "description": "Tout ce que nous construisons doit servir les communautés africaines."
+      },
+      "ownershipBeyond": {
+        "title": "S'investir au-delà du cahier des charges",
+        "description": "Nous vous donnons ce dont vous avez réellement besoin — même au-delà de ce que vous aviez imaginé."
+      }
+    },
+    "team": {
+      "label": "L'ÉQUIPE",
+      "heading": "Les personnes derrière Opdark",
+      "founder": {
+        "name": "Thomas Darko",
+        "role": "Fondateur et PDG",
+        "bio": "Ingénieur logiciel, formateur et entrepreneur. Construire l'avenir numérique de l'Afrique, un produit à la fois."
+      }
+    },
+    "ctaBanner": {
+      "heading": "Prêts à construire ensemble ?",
+      "ctaContact": "Dites-nous ce que vous construisez",
+      "ctaBuild": "Construire avec nous",
+      "ctaWhatsApp": "Rejoindre notre communauté WhatsApp"
     }
   },
   "ui": {
