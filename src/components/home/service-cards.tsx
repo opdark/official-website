@@ -11,81 +11,81 @@ const SERVICE_KEYS = [
 
 function SoftwareDeliveryIcon() {
   return (
-    <svg
-      width="48"
-      height="48"
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Monitor with code brackets */}
-      <rect x="6" y="8" width="36" height="24" rx="3" stroke="#062A65" strokeWidth="2" fill="#D5E6FB" />
-      <path d="M18 16l-4 4 4 4" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M30 16l4 4-4 4" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M26 14l-4 12" stroke="#062A65" strokeWidth="2" strokeLinecap="round" />
-      <path d="M16 36h16" stroke="#062A65" strokeWidth="2" strokeLinecap="round" />
-      <path d="M24 32v4" stroke="#062A65" strokeWidth="2" strokeLinecap="round" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Monitor */}
+      <rect x="8" y="10" width="48" height="32" rx="4" fill="#D5E6FB" stroke="#062A65" strokeWidth="2.5" />
+      {/* Screen glow */}
+      <rect x="12" y="14" width="40" height="24" rx="2" fill="#F7F9FC" />
+      {/* Code lines */}
+      <path d="M20 22l-5 5 5 5" stroke="#2483FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M44 22l5 5-5 5" stroke="#2483FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36 19l-8 16" stroke="#062A65" strokeWidth="2" strokeLinecap="round" />
+      {/* Stand */}
+      <path d="M28 42h8" stroke="#062A65" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M32 42v6" stroke="#062A65" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M24 48h16" stroke="#062A65" strokeWidth="2.5" strokeLinecap="round" />
+      {/* Cursor blink accent */}
+      <rect x="30" y="22" width="2" height="10" rx="1" fill="#2483FF" opacity="0.6" />
     </svg>
   );
 }
 
 function DigitalTransformationIcon() {
   return (
-    <svg
-      width="48"
-      height="48"
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Gear with upward arrow */}
-      <circle cx="24" cy="24" r="14" stroke="#D5E6FB" strokeWidth="8" fill="none" />
-      <circle cx="24" cy="24" r="8" stroke="#062A65" strokeWidth="2" fill="#D5E6FB" />
-      <path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.5 11.5l2.8 2.8M33.7 33.7l2.8 2.8M11.5 36.5l2.8-2.8M33.7 14.3l2.8-2.8" stroke="#062A65" strokeWidth="2" strokeLinecap="round" />
-      <path d="M24 28v-8M21 23l3-3 3 3" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Outer gear ring */}
+      <circle cx="32" cy="32" r="22" fill="#D5E6FB" />
+      {/* Gear teeth */}
+      <path d="M32 8v4M32 52v4M8 32h4M52 32h4M15.5 15.5l2.8 2.8M45.7 45.7l2.8 2.8M15.5 48.5l2.8-2.8M45.7 18.3l2.8-2.8" stroke="#062A65" strokeWidth="3" strokeLinecap="round" />
+      {/* Inner gear */}
+      <circle cx="32" cy="32" r="14" fill="#F7F9FC" stroke="#062A65" strokeWidth="2.5" />
+      {/* Upward transformation arrow */}
+      <path d="M32 40v-16" stroke="#2483FF" strokeWidth="3" strokeLinecap="round" />
+      <path d="M25 30l7-7 7 7" stroke="#2483FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Spark accents */}
+      <circle cx="44" cy="14" r="2" fill="#2483FF" opacity="0.5" />
+      <circle cx="50" cy="20" r="1.5" fill="#2483FF" opacity="0.3" />
     </svg>
   );
 }
 
 function ConsultationsIcon() {
   return (
-    <svg
-      width="48"
-      height="48"
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Chat bubble with lightbulb */}
-      <path d="M8 10h24a3 3 0 013 3v14a3 3 0 01-3 3H18l-6 5v-5H8a3 3 0 01-3-3V13a3 3 0 013-3z" stroke="#062A65" strokeWidth="2" fill="#D5E6FB" />
-      <circle cx="20" cy="19" r="4" stroke="#2483FF" strokeWidth="2" fill="none" />
-      <path d="M20 23v2" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" />
-      <path d="M18 15a2 2 0 012-2" stroke="#2483FF" strokeWidth="1.5" strokeLinecap="round" />
-      {/* Small dots for emphasis */}
-      <circle cx="38" cy="32" r="5" stroke="#062A65" strokeWidth="2" fill="#D5E6FB" />
-      <circle cx="38" cy="32" r="1.5" fill="#2483FF" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Main chat bubble */}
+      <path d="M10 12h32a4 4 0 014 4v18a4 4 0 01-4 4H24l-8 7v-7h-6a4 4 0 01-4-4V16a4 4 0 014-4z" fill="#D5E6FB" stroke="#062A65" strokeWidth="2.5" />
+      {/* Lightbulb inside */}
+      <circle cx="26" cy="24" r="6" fill="#F7F9FC" stroke="#2483FF" strokeWidth="2.5" />
+      <path d="M23.5 30a5 5 0 005 0" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" />
+      <path d="M24.5 33h3" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" />
+      {/* Rays from bulb */}
+      <path d="M26 16v-2M18 24h-2M34 24h2M20.5 18.5l-1.5-1.5M31.5 18.5l1.5-1.5" stroke="#2483FF" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+      {/* Small response bubble */}
+      <rect x="40" y="36" width="16" height="12" rx="4" fill="#2483FF" opacity="0.15" stroke="#062A65" strokeWidth="2" />
+      <circle cx="45" cy="42" r="1.5" fill="#062A65" />
+      <circle cx="49" cy="42" r="1.5" fill="#062A65" />
+      <circle cx="53" cy="42" r="1.5" fill="#062A65" />
     </svg>
   );
 }
 
 function CorporateTrainingIcon() {
   return (
-    <svg
-      width="48"
-      height="48"
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Graduation cap with people */}
-      <path d="M24 10l-16 8 16 8 16-8-16-8z" stroke="#062A65" strokeWidth="2" fill="#D5E6FB" />
-      <path d="M12 20v10c0 4 5.4 7 12 7s12-3 12-7V20" stroke="#062A65" strokeWidth="2" fill="none" />
-      <path d="M40 18v12" stroke="#2483FF" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="40" cy="32" r="2" fill="#2483FF" />
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Graduation cap */}
+      <path d="M32 12L8 24l24 12 24-12L32 12z" fill="#D5E6FB" stroke="#062A65" strokeWidth="2.5" strokeLinejoin="round" />
+      {/* Cap body/drape */}
+      <path d="M16 26v14c0 5 7.2 9 16 9s16-4 16-9V26" fill="none" stroke="#062A65" strokeWidth="2.5" />
+      <path d="M16 26v14c0 5 7.2 9 16 9s16-4 16-9V26" fill="#D5E6FB" opacity="0.3" />
+      {/* Tassel pole */}
+      <path d="M52 24v16" stroke="#2483FF" strokeWidth="2.5" strokeLinecap="round" />
+      {/* Tassel end */}
+      <path d="M50 40l2 4 2-4" fill="#2483FF" />
+      <circle cx="52" cy="40" r="2.5" fill="#2483FF" />
+      {/* People silhouettes inside */}
+      <circle cx="26" cy="33" r="2.5" fill="#062A65" opacity="0.3" />
+      <circle cx="32" cy="31" r="2.5" fill="#2483FF" opacity="0.5" />
+      <circle cx="38" cy="33" r="2.5" fill="#062A65" opacity="0.3" />
     </svg>
   );
 }
@@ -105,7 +105,7 @@ export function ServiceCards() {
       <p className="text-small font-semibold uppercase tracking-widest text-opdark-blue mb-3 text-center">
         {t("label")}
       </p>
-      <div className="text-center mb-8 lg:mb-12">
+      <div className="text-center mb-10 lg:mb-14">
         <h2 id="services-heading" className="text-near-black text-h2 font-heading font-semibold">
           {t("heading")}
         </h2>
@@ -117,15 +117,15 @@ export function ServiceCards() {
           return (
             <div
               key={key}
-              className="rounded-xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="group rounded-xl bg-white p-6 lg:p-8 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 border-t-[3px] border-t-transparent hover:border-t-opdark-blue"
             >
-              <div className="mb-4">
+              <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-opdark-blue-tint/50 group-hover:bg-opdark-blue-tint transition-colors duration-200">
                 <Icon />
               </div>
               <h3 className="text-h3 font-heading font-semibold text-near-black mb-2">
                 {t(`${key}.title`)}
               </h3>
-              <p className="text-body font-body text-warm-grey">
+              <p className="text-body font-body text-warm-grey leading-relaxed">
                 {t(`${key}.description`)}
               </p>
             </div>
