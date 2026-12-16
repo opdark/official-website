@@ -148,7 +148,7 @@ ul, ol { margin: 0; padding: 0; }
   font: 500 15px/1 var(--font-sans); color: var(--text-muted); text-decoration: none;
   background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer;
 }
-.nav-link:hover, .nav-trigger:hover, .nav-item:focus-within > .nav-trigger { color: var(--text); background: rgba(255,255,255,.05); }
+.nav-link:hover, .nav-trigger:hover, .nav-item:focus-within > .nav-trigger { color: var(--text); }
 .nav-link[aria-current='page'] { color: var(--text); font-weight: 600; }
 .nav-trigger .chev { width: 12px; height: 12px; transition: transform var(--opd-dur-fast); }
 .nav-item { position: relative; }
@@ -168,16 +168,17 @@ ul, ol { margin: 0; padding: 0; }
   display: block; padding: 12px 14px; text-decoration: none; border-radius: var(--radius-sm);
   border-left: 3px solid transparent;
 }
-.panel-link:hover { background: rgba(255,255,255,.04); border-left-color: var(--arm-primary); }
+.panel-link:hover { border-left-color: var(--arm-primary); }
+.panel-link:hover strong { color: var(--arm-text); }
 .panel-link strong { display: block; font: 700 15px/20px var(--font-sans); color: var(--text); }
 .panel-link span { display: block; font: var(--text-doc-small); color: var(--text-subtle); margin-top: 2px; }
 .panel-link.featured { grid-column: 1 / -1; background: var(--gradient-card-glow-dark); border-left-color: var(--electric-blue); }
 
 .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: 4px;
-  border: 1px solid var(--line); border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer;
 }
-.theme-toggle:hover { color: var(--text); background: var(--hover-wash); }
+.theme-toggle:hover { color: var(--text); }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle .icon-moon { display: none; }
 :root[data-theme='light'] .theme-toggle .icon-sun { display: none; }
@@ -187,7 +188,7 @@ ul, ol { margin: 0; padding: 0; }
   display: inline-flex; align-items: center; height: 32px; padding: 0 8px; border-radius: var(--radius-sm);
   color: var(--text-subtle); text-decoration: none; letter-spacing: .04em;
 }
-.lang-switch a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.lang-switch a:hover { color: var(--text); }
 .lang-switch [aria-current='true'] { color: var(--text); }
 .lang-switch .sep { color: var(--line); padding: 0; }
 
