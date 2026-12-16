@@ -34,7 +34,7 @@ export function sectionFor(path: string, d: Dict, armOverride?: Arm): Section {
         { label: d.nav.careers, path: '/careers/' },
         { label: d.nav.news, path: '/news/' },
       ],
-      armsAt: 1,
+      armsAt: 4,
       button: { label: d.nav.contact, path: '/contact/' },
     };
   }
