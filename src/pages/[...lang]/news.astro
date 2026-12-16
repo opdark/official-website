@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-import Wordmark from '../../components/Wordmark.astro';
 import { langPaths, getLocale, t } from '../../i18n';
 
 export const getStaticPaths = langPaths;
@@ -11,7 +10,7 @@ const p = d.news;
 ---
 <BaseLayout locale={locale} path="/news/" title={p.title} description={p.description}>
   <Hero title={p.hero.title} lead={p.hero.sub} size="md">
-    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{p.hero.eyebrow}</Fragment>
+    <Fragment slot="eyebrow">{p.hero.eyebrow}</Fragment>
   </Hero>
   <section class="section sm">
     <div class="container">

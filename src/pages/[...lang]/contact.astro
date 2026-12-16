@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-import Wordmark from '../../components/Wordmark.astro';
 import OpdForm from '../../components/OpdForm.astro';
 import { langPaths, getLocale, t } from '../../i18n';
 import { site } from '../../config/site';
@@ -16,7 +15,7 @@ const topics = Object.entries(d.forms.topics);
 ---
 <BaseLayout locale={locale} path="/contact/" title={p.title} description={p.description} newsletter={false}>
   <Hero title={p.hero.title} lead={p.hero.sub.replace('{days}', days)} size="md">
-    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{p.hero.eyebrow}</Fragment>
+    <Fragment slot="eyebrow">{p.hero.eyebrow}</Fragment>
   </Hero>
 
   <section class="section">

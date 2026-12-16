@@ -17,7 +17,7 @@ const pillars = [d.pillars.build, d.pillars.raise, d.pillars.celebrate];
 ---
 <BaseLayout locale={locale} path="/" title={h.title} description={h.description}>
   <Hero title={h.hero.title} lead={h.hero.sub}>
-    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{h.hero.eyebrow}</Fragment>
+    <Fragment slot="eyebrow">{h.hero.eyebrow}</Fragment>
     <div class="btn-row">
       <a class="btn btn-brand" href={href(locale, '/arms/')}>{h.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
       <a class="btn btn-outline" href={href(locale, '/careers/')}>{h.hero.ctaSecondary}</a>
