@@ -165,14 +165,12 @@ ul, ol { margin: 0; padding: 0; }
 .nav-item:hover > .nav-panel { opacity: 1; visibility: visible; translate: 0 0; }
 .nav-item.open > .nav-trigger .chev, .nav-item:hover > .nav-trigger .chev { transform: rotate(180deg); }
 .panel-link {
-  display: block; padding: 12px 14px; text-decoration: none; border-radius: var(--radius-sm);
-  border-left: 3px solid transparent;
+  display: block; padding: 12px 14px; text-decoration: none;
 }
-.panel-link:hover { border-left-color: var(--arm-primary); }
 .panel-link:hover strong { color: var(--arm-text); }
 .panel-link strong { display: block; font: 700 15px/20px var(--font-sans); color: var(--text); }
 .panel-link span { display: block; font: var(--text-doc-small); color: var(--text-subtle); margin-top: 2px; }
-.panel-link.featured { grid-column: 1 / -1; background: var(--gradient-card-glow-dark); border-left-color: var(--electric-blue); }
+.panel-link.featured { grid-column: 1 / -1; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 4px; }
 
 .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: 4px;
