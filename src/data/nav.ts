@@ -42,33 +42,29 @@ export function sectionFor(path: string, d: Dict, armOverride?: Arm): Section {
   switch (arm.key) {
     case 'digital':
       return {
-        arm, home: base, armsAt: 4,
+        arm, home: base, armsAt: 3,
         items: [
           { label: m.digital.services, path: `${base}services/` },
           { label: m.digital.platforms, path: `${base}platforms/` },
           { label: m.digital.howWeWork, path: `${base}how-we-work/` },
-          { label: m.digital.whoWeServe, path: `${base}who-we-serve/` },
         ],
         button: { label: m.digital.button, path: `${base}start/` },
       };
     case 'farms':
       return {
-        arm, home: base, armsAt: 5,
+        arm, home: base, armsAt: 3,
         items: [
           { label: m.farms.produce, path: `${base}produce/` },
-          { label: m.farms.order, path: `${base}order/` },
           { label: m.farms.buyers, path: `${base}buyers/` },
           { label: m.farms.farmers, path: `${base}farmers/` },
-          { label: m.farms.ourFarms, path: `${base}our-farms/` },
         ],
         button: { label: m.farms.button, path: `${base}order/` },
       };
     case 'foundation':
       return {
-        arm, home: base, armsAt: 4,
+        arm, home: base, armsAt: 3,
         items: [
           { label: m.foundation.programmes, path: `${base}#programmes` },
-          { label: m.foundation.funded, path: `${base}#funded` },
           { label: m.foundation.promises, path: `${base}#promises` },
           { label: m.foundation.involved, path: `${base}#get-involved` },
         ],
@@ -77,10 +73,9 @@ export function sectionFor(path: string, d: Dict, armOverride?: Arm): Section {
     default:
       // Finance, Logistics, Real Estate: sections of their single page until they launch.
       return {
-        arm, home: base, armsAt: 2,
+        arm, home: base, armsAt: 1,
         items: [
           { label: m.future.whatsComing, path: `${base}#whats-coming` },
-          { label: m.future.getUpdates, path: `${base}#updates` },
         ],
         button: { label: m.future.button, path: `${base}#updates` },
       };

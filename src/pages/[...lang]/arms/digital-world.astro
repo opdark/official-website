@@ -37,6 +37,7 @@ const arm = armByKey.digital;
         <div class="card card-wash reveal">
           <h3>{p.whoTitle}</h3>
           <ul class="ticks">{p.who.map((w) => <li>{w}</li>)}</ul>
+          <div class="card-foot"><span /><a class="more" href={href(locale, `${DIGITAL}who-we-serve/`)}>{d.common.learnMore}<Icon name="arrow" class="arrow" /></a></div>
         </div>
       </div>
     </div>
