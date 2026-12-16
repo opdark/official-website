@@ -2,7 +2,6 @@
 // Short page for an arm that opens after 2030: what it will do, and a sign-up for updates.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
-import Wordmark from './Wordmark.astro';
 import OpdForm from './OpdForm.astro';
 import Icon from './Icon.astro';
 import { t, href, type Locale } from '../i18n';
@@ -16,7 +15,7 @@ const p = d[armKey];
 ---
 <BaseLayout locale={locale} path={arm.path} title={p.title} description={p.copy} arm={arm}>
   <Hero title={p.headline} bg="dusk" size="md">
-    <Fragment slot="eyebrow"><Wordmark /> {d.armsList[armKey].name}<span class="dot">·</span>{d.common.comingAfter2030}</Fragment>
+    <Fragment slot="eyebrow">{d.common.comingAfter2030}</Fragment>
   </Hero>
 
   <section class="section">
