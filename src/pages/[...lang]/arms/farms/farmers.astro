@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import OpdForm from '../../../../components/OpdForm.astro';
+import SectionHead from '../../../../components/SectionHead.astro';
+import Faq from '../../../../components/Faq.astro';
+import { langPaths, getLocale, t } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { FARMS } from '../../../../data/catalog';
+import { site } from '../../../../config/site';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsFarmers;
+const faq = site.farms.farmerFaq.map((f) => f[locale]);
+---
+<BaseLayout locale={locale} path={`${FARMS}farmers/`} title={p.title} description={p.description} arm={armByKey.farms}>
+  <Hero title={p.headline} lead={p.sub} bg="dusk" size="md">
+    <Fragment slot="eyebrow">{d.menus.farms.farmers}</Fragment>
+    <div class="btn-row"><a class="btn btn-brand" href="#register">{p.button}</a></div>
+  </Hero>
+  <section class="section">
+    <div class="container">
+      <SectionHead title={p.getTitle} />
+      <div class="grid grid-3">{p.get.map((x) => <div class="card reveal"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container grid grid-2" style="gap:48px">
+      <div>
+        <h2 class="section-title" style="font-size:24px">{p.whoTitle}</h2><p class="mt-8 prose-lg">{p.who}</p>
+        <h2 class="section-title mt-32" style="font-size:24px">{p.askTitle}</h2><p class="mt-8 prose-lg">{p.ask}</p>
+      </div>
+      <div>
+        <h2 class="section-title" style="font-size:24px">{p.howTitle}</h2>
+        <ol class="steps steps-vertical mt-24">{p.how.map((s) => <li><p class="strong" style="font-weight:500">{s}</p></li>)}</ol>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="register">
+    <div class="container split">
+      {faq.length > 0 ? <Faq title={d.faqTitle} items={faq} /> : <div />}
+      <div class="panel">
+        <h2 id="reg-title" style="font: 700 22px/30px var(--font-sans)">{p.formTitle}</h2>
+        <OpdForm locale={locale} kind="farms-farmer-registration" subject="Opdark Farms: farmer registration interest" success={p.success} labelledby="reg-title">
+          <div class="form-row">
+            <div class="field"><label for="f-name">{d.forms.name}</label><input class="input" id="f-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="f-phone">{d.forms.phone}</label><input class="input" id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+233" /></div>
+          </div>
+          <div class="field"><label for="f-loc">{d.farms.farmLocation}</label><input class="input" id="f-loc" name="location" required /></div>
+          <div class="form-row">
+            <div class="field"><label for="f-grow">{d.farms.whatYouGrow}</label><input class="input" id="f-grow" name="produce" required /></div>
+            <div class="field"><label for="f-size">{p.farmSize}</label><input class="input" id="f-size" name="farm_size" /></div>
+          </div>
+          <div><button class="btn btn-brand" type="submit">{p.button}</button></div>
+        </OpdForm>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

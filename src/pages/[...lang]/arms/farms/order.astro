@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import OpdForm from '../../../../components/OpdForm.astro';
+import Faq from '../../../../components/Faq.astro';
+import Icon from '../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { FARMS } from '../../../../data/catalog';
+import { site } from '../../../../config/site';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsOrder;
+const app = site.farms.appName;
+const steps = p.steps.map((s, i) => (i === 0 && app ? { ...s, text: p.appNamed.replace('{app}', app) } : s));
+const appLinks = Object.entries(site.farms.appLinks).filter(([, u]) => !!u) as [string, string][];
+const faq = site.farms.orderFaq.map((f) => f[locale]);
+const msgHref = site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : site.phone ? `tel:${site.phone}` : `${href(locale, '/contact/')}?topic=farms`;
+---
+<BaseLayout locale={locale} path={`${FARMS}order/`} title={p.title} description={p.description} arm={armByKey.farms}>
+  <Hero title={p.headline} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.farms.order}</Fragment></Hero>
+  <section class="section alt">
+    <div class="container">
+      <ol class="steps">{steps.map((s) => <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+      {appLinks.length > 0 && <div class="btn-row mt-48">{appLinks.map(([k, u]) => <a class="btn btn-brand" href={u} rel="noopener">{d.farms.getAppButton} · {k}</a>)}</div>}
+    </div>
+  </section>
+  {appLinks.length === 0 && (
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2 class="section-title" style="font-size:26px">{p.beforeTitle}</h2>
+          <p class="mt-16 prose-lg">{p.beforeText}</p>
+          <div class="btn-row mt-24"><a class="btn btn-brand" href={msgHref} rel="noopener">{p.beforeButton}<Icon name="arrow" class="arrow" /></a></div>
+        </div>
+        <div class="panel">
+          <h3 id="notify-title">{d.farms.notifyFormTitle}</h3>
+          <p>{d.farms.notifyFormText}</p>
+          <OpdForm locale={locale} kind="farms-app-notify" subject="Opdark Farms: notify me when the app is live" success={d.newsletter.success} labelledby="notify-title">
+            <div class="inline-form">
+              <label class="visually-hidden" for="on-email">{d.forms.email}</label>
+              <input class="input" id="on-email" name="email" type="email" required autocomplete="email" placeholder={d.newsletter.placeholder} />
+              <button class="btn btn-brand" type="submit">{d.farms.notify}</button>
+            </div>
+          </OpdForm>
+        </div>
+      </div>
+    </section>
+  )}
+  {faq.length > 0 && <section class="section"><div class="container" style="max-width:860px"><Faq title={d.faqTitle} items={faq} /></div></section>}
+</BaseLayout>

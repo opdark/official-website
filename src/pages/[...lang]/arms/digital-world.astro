@@ -6,20 +6,20 @@ import Icon from '../../../components/Icon.astro';
 import { langPaths, getLocale, t, href } from '../../../i18n';
 import { armByKey } from '../../../data/arms';
 import { site } from '../../../config/site';
+import { platforms, DIGITAL } from '../../../data/catalog';
 
 export const getStaticPaths = langPaths;
 const locale = getLocale(Astro.params.lang);
 const d = t(locale);
 const p = d.digital;
 const arm = armByKey.digital;
-const platformKeys = ['agriErp', 'pos', 'rentals', 'savings'] as const;
 ---
 <BaseLayout locale={locale} path={arm.path} title={p.title} description={p.description} arm={arm}>
   <Hero title={p.hero.title} lead={p.hero.sub} bg="dusk">
     <Fragment slot="eyebrow">{p.hero.eyebrow}</Fragment>
     <div class="btn-row">
-      <a class="btn btn-brand" href={`${href(locale, '/contact/')}?topic=digital`}>{p.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
-      <a class="btn btn-outline" href="#what">{p.hero.ctaSecondary}</a>
+      <a class="btn btn-brand" href={href(locale, `${DIGITAL}start/`)}>{p.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
+      <a class="btn btn-outline" href={href(locale, `${DIGITAL}services/`)}>{p.hero.ctaSecondary}</a>
     </div>
   </Hero>
 
@@ -46,16 +46,15 @@ const platformKeys = ['agriErp', 'pos', 'rentals', 'savings'] as const;
     <div class="container">
       <SectionHead title={p.platformsTitle} lead={p.platformsIntro} id="platforms" />
       <div class="grid grid-4">
-        {platformKeys.map((k) => (
-          <div class="card plain reveal">
+        {platforms.map(({ key: k, slug }) => (
+          <a class="card plain reveal" href={href(locale, `${DIGITAL}platforms/${slug}/`)}>
             <h3>{p.platforms[k].title}</h3>
             <p>{p.platforms[k].text}</p>
             <div class="card-foot">
-              <span class:list={['badge', site.platformStatus[k] === 'live' && 'badge-success']}>
-                {site.platformStatus[k] === 'live' ? d.common.live : d.common.comingSoon}
-              </span>
+              <span class:list={['badge', site.platformStatus[k] === 'live' && 'badge-success']}>{d.status[site.platformStatus[k]]}</span>
+              <span class="more">{d.digitalPlatforms.view}<Icon name="arrow" class="arrow" /></span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>
@@ -74,7 +73,7 @@ const platformKeys = ['agriErp', 'pos', 'rentals', 'savings'] as const;
     <div class="container">
       <div class="cta-band opd-bg-dusk" data-theme="dark">
         <h2>{p.cta.title}</h2>
-        <a class="btn btn-white" href={`${href(locale, '/contact/')}?topic=digital`}>{p.cta.button}</a>
+        <a class="btn btn-white" href={href(locale, `${DIGITAL}start/`)}>{p.cta.button}</a>
       </div>
     </div>
   </section>

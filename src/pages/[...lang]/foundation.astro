@@ -38,7 +38,7 @@ const roles = Object.entries(p.pledgeRoles);
     <div class="container split">
       <div class="section-head">
         <h2 class="section-title" id="promises">{p.promisesTitle}</h2>
-        <h3 class="mt-32" style="font: 700 18px/26px var(--font-sans)">{p.fundedTitle}</h3>
+        <h3 class="mt-32" id="funded" style="font: 700 18px/26px var(--font-sans)">{p.fundedTitle}</h3>
         <p class="mt-8">{p.fundedText}</p>
       </div>
       <div class="rows">{p.promises.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
@@ -52,7 +52,7 @@ const roles = Object.entries(p.pledgeRoles);
         {p.involved.map((x) => <div class="card plain reveal"><h3>{x.title}</h3><p>{x.text}</p></div>)}
       </div>
 
-      <div class="panel mt-48" style="max-width:760px">
+      <div class="panel mt-48" id="pledge" style="max-width:760px">
         <h3 id="pledge-title">{p.pledgeTitle}</h3>
         <div class="alert mt-16"><Icon name="info" /><p>{p.pledgeText}</p></div>
         <OpdForm locale={locale} kind="foundation-pledge" subject="Opdark Foundation: pledge" success={d.newsletter.success} labelledby="pledge-title">

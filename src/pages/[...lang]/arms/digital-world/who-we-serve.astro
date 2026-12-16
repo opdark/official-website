@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import Icon from '../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { DIGITAL } from '../../../../data/catalog';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalWho;
+---
+<BaseLayout locale={locale} path={`${DIGITAL}who-we-serve/`} title={p.title} description={p.description} arm={armByKey.digital}>
+  <Hero title={p.headline} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.digital.whoWeServe}</Fragment></Hero>
+  <section class="section">
+    <div class="container grid grid-2">
+      {p.items.map((x) => (
+        <div class="card reveal">
+          <h2 style="font: 700 20px/28px var(--font-sans)">{x.who}</h2>
+          <dl class="kv"><div><dt>{p.backLabel}</dt><dd>{x.back}</dd></div><div><dt>{p.helpLabel}</dt><dd>{x.help}</dd></div></dl>
+        </div>
+      ))}
+    </div>
+    <div class="container btn-row mt-48"><a class="btn btn-brand" href={href(locale, `${DIGITAL}start/`)}>{d.menus.digital.button}<Icon name="arrow" class="arrow" /></a></div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../../components/Hero.astro';
+import Icon from '../../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../../i18n';
+import { armByKey } from '../../../../../data/arms';
+import { platforms, DIGITAL } from '../../../../../data/catalog';
+import { site } from '../../../../../config/site';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalPlatforms;
+---
+<BaseLayout locale={locale} path={`${DIGITAL}platforms/`} title={p.title} description={p.description} arm={armByKey.digital}>
+  <Hero title={p.headline} lead={p.sub} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.digital.platforms}</Fragment></Hero>
+  <section class="section">
+    <div class="container grid grid-2">
+      {platforms.map(({ key, slug }) => (
+        <a class="card reveal" href={href(locale, `${DIGITAL}platforms/${slug}/`)}>
+          <h2 style="font: 700 22px/30px var(--font-sans)">{d.digital.platforms[key].title}</h2>
+          <dl class="kv">
+            <div><dt>{p.problemLabel}</dt><dd>{p.items[key].problem}</dd></div>
+            <div><dt>{p.doesLabel}</dt><dd>{p.items[key].does}</dd></div>
+          </dl>
+          <div class="card-foot">
+            <span class:list={['badge', site.platformStatus[key] === 'live' && 'badge-success']}>{d.status[site.platformStatus[key]]}</span>
+            <span class="more">{p.view}<Icon name="arrow" class="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

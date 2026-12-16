@@ -18,6 +18,8 @@ npm run check:i18n   # checks that fr.ts has every key en.ts has
 | `src/i18n/en.ts`, `src/i18n/fr.ts` | All the words, per language. Pages hold no copy of their own. |
 | `src/config/site.ts` | Contact details, socials, form endpoint, platform status, and the open items. A `null` value is hidden on the site. |
 | `src/data/arms.ts` | The arms, their pages and design-system colours. |
+| `src/data/nav.ts` | The header menu for each section (Group, each arm, Foundation). |
+| `src/data/catalog.ts` | Digital platforms and Farms products, with their page addresses. |
 | `src/pages/[...lang]/` | One file per page. Each builds once per language: `/about/` and `/fr/about/`. |
 | `src/styles/tokens.css` | The design system's `tokens.css`, unchanged except for font paths. |
 | `src/styles/site.css` | Site styles, built only from the tokens. |
@@ -72,4 +74,6 @@ These come from the content doc's “Still open” list. Fill them in `src/confi
 - [ ] **French:** have a fluent speaker review `src/i18n/fr.ts`. “Builders” is rendered “Bâtisseurs”; arm brand names stay in English.
 - [ ] **News:** write the three launch articles; the page shows the empty state until then.
 - [ ] **Photos:** real photos of the farm and the work, with consent; no founder names or faces until January 2028.
+- [ ] **Digital sub-pages:** platform statuses (`platformStatus`, now Live / In testing / Coming soon) and links once live (`platformLinks`); budget bands for *Start a project* (`budgetBands`, the field stays hidden until set); confirm the FAQ answer “Yes, we work remotely with clients across Africa”; confirm whether clients also own the code written for them (*How we work* only says “Your data is yours”); final Savings app features depend on licensing.
+- [ ] **Farms sub-pages:** units and availability per product (`farms.products`); how-to-order FAQ and farmer FAQ answers (`farms.orderFaq`, `farms.farmerFaq`; both stay hidden until set); confirm payment methods (“mobile money or card”), delivery or pick-up, invoicing terms, regions and minimum farm size, and the farm visit or call; *Our farms* sections (where and how we farm, food safety, photos) are left off until written. The buyers page says the plan is reviewed “regularly” until you choose month or season.
 - [ ] **Font licence:** replace `src/assets/fonts/FONTS-LICENSE.md` with the `OFL.txt` from the Opdark Text package.

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import OpdForm from '../../../../components/OpdForm.astro';
+import Faq from '../../../../components/Faq.astro';
+import { langPaths, getLocale, t } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { DIGITAL } from '../../../../data/catalog';
+import { site } from '../../../../config/site';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalStart;
+const days = String(site.replyWorkingDays);
+---
+<BaseLayout locale={locale} path={`${DIGITAL}start/`} title={p.title} description={p.description} arm={armByKey.digital} newsletter={false}>
+  <Hero title={p.headline} lead={p.sub.replace('{days}', days)} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.digital.button}</Fragment></Hero>
+  <section class="section">
+    <div class="container split">
+      <Faq title={d.faqTitle} items={p.faq} />
+      <div class="panel">
+        <OpdForm locale={locale} kind="digital-start-project" subject="Opdark Digital World: start a project" success={p.success.replace('{days}', days)}>
+          <div class="form-row">
+            <div class="field"><label for="s-name">{d.forms.name}</label><input class="input" id="s-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="s-org">{p.organisation}</label><input class="input" id="s-org" name="organisation" autocomplete="organization" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="s-email">{d.forms.email}</label><input class="input" id="s-email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field"><label for="s-phone">{d.forms.phone}</label><input class="input" id="s-phone" name="phone" type="tel" autocomplete="tel" placeholder="+233" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="s-country">{p.country}</label><input class="input" id="s-country" name="country" autocomplete="country-name" /></div>
+            <div class="field"><label for="s-need">{p.need}</label>
+              <select class="select" id="s-need" name="need" required>{p.needs.map((n) => <option>{n}</option>)}</select></div>
+          </div>
+          <div class="form-row">
+            {site.budgetBands && (
+              <div class="field"><label for="s-budget">{p.budget}</label>
+                <select class="select" id="s-budget" name="budget">{site.budgetBands.map((b) => <option>{b}</option>)}</select></div>
+            )}
+            <div class="field"><label for="s-when">{p.when}</label><input class="input" id="s-when" name="when" /></div>
+          </div>
+          <div class="field"><label for="s-problem">{p.problem}</label><textarea class="textarea" id="s-problem" name="problem" rows="5" required></textarea></div>
+          <div><button class="btn btn-brand" type="submit">{p.send}</button></div>
+        </OpdForm>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../../components/Hero.astro';
+import OpdForm from '../../../../../components/OpdForm.astro';
+import Icon from '../../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../../i18n';
+import { armByKey } from '../../../../../data/arms';
+import { products, FARMS } from '../../../../../data/catalog';
+import { site } from '../../../../../config/site';
+
+export function getStaticPaths() {
+  return langPaths().flatMap(({ params }) => products.map((pr) => ({ params: { ...params, product: pr.slug }, props: { key: pr.key } })));
+}
+const { key } = Astro.props as { key: (typeof products)[number]['key'] };
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsProduce;
+const x = p.items[key];
+const info = site.farms.products[key];
+const appLinks = Object.entries(site.farms.appLinks).filter(([, u]) => !!u) as [string, string][];
+const slug = Astro.params.product;
+---
+<BaseLayout locale={locale} path={`${FARMS}produce/${slug}/`} title={`${x.name} | Opdark Farms`} description={x.text} arm={armByKey.farms}>
+  <Hero title={x.name} lead={x.text} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.farms.produce}<span class="dot">·</span>{p[x.side as 'crops' | 'livestock']}</Fragment></Hero>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href={href(locale, `${FARMS}produce/`)}>{d.menus.farms.produce}</a><span aria-hidden="true">/</span><span>{x.name}</span></nav>
+        <h2 class="section-title" style="font-size:24px">{p.aboutTitle}</h2>
+        <p class="mt-8 prose-lg">{x.text}</p>
+        <h2 class="section-title mt-32" style="font-size:24px">{p.unitsTitle}</h2>
+        {info.units && <p class="mt-8"><strong class="strong">{p.unitsLabel}:</strong> {info.units[locale]}</p>}
+        {info.availability && <p class="mt-8"><strong class="strong">{p.availabilityLabel}:</strong> {info.availability[locale]}</p>}
+        <p class="mt-8">{p.pricesInApp}</p>
+        <div class="card card-wash mt-32">
+          <h3>{p.bulkTitle}</h3>
+          <div><a class="btn btn-outline" href={href(locale, `${FARMS}buyers/`)}>{p.bulkButton}</a></div>
+        </div>
+      </div>
+      <div class="panel" id="order">
+        <h2 id="order-title" style="font: 700 22px/30px var(--font-sans)">{p.orderTitle}</h2>
+        {appLinks.length > 0 ? (
+          <div class="btn-row mt-16">{appLinks.map(([k, u]) => <a class="btn btn-brand" href={u} rel="noopener">{d.farms.getAppButton} · {k}</a>)}</div>
+        ) : (
+          <>
+            <p>{d.farms.notifyFormText}</p>
+            <OpdForm locale={locale} kind="farms-app-notify" subject={`Opdark Farms: ${x.name}, notify me when the app is live`} success={d.newsletter.success} labelledby="order-title">
+              <div class="inline-form">
+                <label class="visually-hidden" for="pn-email">{d.forms.email}</label>
+                <input class="input" id="pn-email" name="email" type="email" required autocomplete="email" placeholder={d.newsletter.placeholder} />
+                <button class="btn btn-brand" type="submit">{d.farms.notify}</button>
+              </div>
+            </OpdForm>
+            <div class="btn-row mt-24"><a class="btn btn-outline" href={`${href(locale, '/contact/')}?topic=farms`}>{d.farms.orderNowButton}<Icon name="arrow" class="arrow" /></a></div>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

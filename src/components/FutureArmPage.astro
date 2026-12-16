@@ -18,10 +18,10 @@ const p = d[armKey];
     <Fragment slot="eyebrow">{d.common.comingAfter2030}</Fragment>
   </Hero>
 
-  <section class="section">
+  <section class="section" id="whats-coming">
     <div class="container split">
       <div class="prose-lg"><p>{p.copy}</p><p class="mt-32"><a class="btn btn-outline" href={href(locale, '/arms/')}>{d.futureArm.otherArms}<Icon name="arrow" class="arrow" /></a></p></div>
-      <div class="panel">
+      <div class="panel" id="updates">
         <h3 id="updates-title">{d.futureArm.updatesTitle}</h3>
         <p>{d.futureArm.updatesText}</p>
         <OpdForm locale={locale} kind={`updates-${arm.path.split('/')[2]}`} subject={`Opdark ${d.armsList[armKey].name}: get updates`} success={d.newsletter.success} labelledby="updates-title">

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import OpdForm from '../../../../components/OpdForm.astro';
+import SectionHead from '../../../../components/SectionHead.astro';
+import { langPaths, getLocale, t } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { FARMS } from '../../../../data/catalog';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsBuyers;
+---
+<BaseLayout locale={locale} path={`${FARMS}buyers/`} title={p.title} description={p.description} arm={armByKey.farms}>
+  <Hero title={p.headline} lead={p.sub} bg="dusk" size="md">
+    <Fragment slot="eyebrow">{d.menus.farms.buyers}</Fragment>
+    <div class="btn-row"><a class="btn btn-brand" href="#quote">{p.formTitle}</a></div>
+  </Hero>
+  <section class="section">
+    <div class="container grid grid-2" style="gap:48px">
+      <div><SectionHead title={p.whoTitle} /><ul class="ticks">{p.who.map((x) => <li>{x}</li>)}</ul></div>
+      <div><SectionHead title={p.getTitle} /><ul class="ticks">{p.get.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <SectionHead title={p.howTitle} />
+      <ol class="steps steps-3">{p.how.map((s) => <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section" id="quote">
+    <div class="container" style="max-width:860px">
+      <div class="panel">
+        <h2 id="quote-title" style="font: 700 24px/32px var(--font-sans)">{p.formTitle}</h2>
+        <OpdForm locale={locale} kind="farms-supply-quote" subject="Opdark Farms: supply quote" success={p.success} labelledby="quote-title">
+          <div class="form-row">
+            <div class="field"><label for="q-business">{p.business}</label><input class="input" id="q-business" name="business" required autocomplete="organization" /></div>
+            <div class="field"><label for="q-contact">{p.contactName}</label><input class="input" id="q-contact" name="name" required autocomplete="name" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="q-phone">{d.forms.phone}</label><input class="input" id="q-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+233" /></div>
+            <div class="field"><label for="q-email">{d.forms.email}</label><input class="input" id="q-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="q-loc">{p.location}</label><input class="input" id="q-loc" name="location" required /></div>
+            <div class="field"><label for="q-often">{p.howOften}</label><input class="input" id="q-often" name="frequency" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="q-products">{p.products}</label><input class="input" id="q-products" name="products" required /></div>
+            <div class="field"><label for="q-start">{p.start}</label><input class="input" id="q-start" name="start" type="date" /></div>
+          </div>
+          <div class="field"><label for="q-notes">{p.notes}</label><textarea class="textarea" id="q-notes" name="notes" rows="4"></textarea></div>
+          <div><button class="btn btn-brand" type="submit">{p.send}</button></div>
+        </OpdForm>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

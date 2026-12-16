@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../../components/Hero.astro';
+import OpdForm from '../../../../../components/OpdForm.astro';
+import Icon from '../../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../../i18n';
+import { armByKey } from '../../../../../data/arms';
+import { platforms, DIGITAL } from '../../../../../data/catalog';
+import { site } from '../../../../../config/site';
+
+export function getStaticPaths() {
+  return langPaths().flatMap(({ params }) => platforms.map((pl) => ({ params: { ...params, platform: pl.slug }, props: { key: pl.key } })));
+}
+const { key } = Astro.props as { key: (typeof platforms)[number]['key'] };
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalPlatforms;
+const item = p.items[key];
+const name = d.digital.platforms[key].title;
+const status = site.platformStatus[key];
+const link = site.platformLinks[key];
+const slug = Astro.params.platform;
+const buttonLabel = key === 'savings' ? p.notify : p.waitlist;
+---
+<BaseLayout locale={locale} path={`${DIGITAL}platforms/${slug}/`} title={`${name} | Opdark Digital World`} description={`${item.problem} ${item.does}`} arm={armByKey.digital}>
+  <Hero title={name} lead={item.does} bg="dusk" size="md">
+    <Fragment slot="eyebrow">{d.menus.digital.platforms}<span class="dot">·</span>{d.status[status]}</Fragment>
+    <div class="btn-row">
+      {status === 'live' && link
+        ? <a class="btn btn-brand" href={link} rel="noopener">{p.getStarted}<Icon name="arrow" class="arrow" /></a>
+        : <a class="btn btn-brand" href="#waitlist">{buttonLabel}<Icon name="arrow" class="arrow" /></a>}
+    </div>
+  </Hero>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href={href(locale, `${DIGITAL}platforms/`)}>{d.menus.digital.platforms}</a><span aria-hidden="true">/</span><span>{name}</span></nav>
+        <dl class="kv" style="gap:28px">
+          <div><dt>{p.problemLabel}</dt><dd class="prose-lg"><p>{item.problem}</p></dd></div>
+          <div><dt>{p.doesLabel}</dt><dd class="prose-lg"><p>{item.does}</p></dd></div>
+          <div><dt>{p.forLabel}</dt><dd class="prose-lg"><p>{item.who}</p></dd></div>
+          <div><dt>{p.statusLabel}</dt><dd><span class:list={['badge', status === 'live' && 'badge-success']}>{d.status[status]}</span></dd></div>
+        </dl>
+      </div>
+      {!(status === 'live' && link) && (
+        <div class="panel" id="waitlist">
+          <h2 id="wl-title" style="font: 700 22px/30px var(--font-sans)">{p.waitlistTitle}</h2>
+          <p>{p.waitlistText}</p>
+          <OpdForm locale={locale} kind={`platform-waitlist-${slug}`} subject={`${name}: waitlist`} success={d.newsletter.success} labelledby="wl-title">
+            <div class="inline-form">
+              <label class="visually-hidden" for="wl-email">{d.forms.email}</label>
+              <input class="input" id="wl-email" name="email" type="email" required autocomplete="email" placeholder={d.newsletter.placeholder} />
+              <button class="btn btn-brand" type="submit">{buttonLabel}</button>
+            </div>
+          </OpdForm>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

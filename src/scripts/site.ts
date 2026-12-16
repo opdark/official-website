@@ -31,6 +31,18 @@ menuButton?.addEventListener('click', () => {
   document.body.style.overflow = open ? 'hidden' : '';
 });
 
+// Close the phone menu when a link inside it is followed (same-page sections included).
+header?.querySelectorAll<HTMLAnchorElement>('.main-nav a').forEach((a) => {
+  a.addEventListener('click', () => {
+    if (!header.classList.contains('menu-open')) return;
+    header.classList.remove('menu-open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.querySelector('[data-label-open]')?.removeAttribute('hidden');
+    menuButton?.querySelector('[data-label-close]')?.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  });
+});
+
 // ---- Drop-down panels (click / keyboard; hover handled in CSS on wide screens) ----
 document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((item) => {
   const trigger = item.querySelector<HTMLButtonElement>('.nav-trigger')!;

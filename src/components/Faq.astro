@@ -1,0 +1,18 @@
+---
+// FaqSection pattern: one question open at a time is not enforced; native <details> keeps it accessible.
+interface Props { title: string; items: { q: string; a: string }[] }
+const { title, items } = Astro.props;
+---
+{items.length > 0 && (
+  <div class="faq">
+    <h2 class="section-title" style="font-size:26px">{title}</h2>
+    <div class="faq-list mt-24">
+      {items.map((it, i) => (
+        <details open={i === 0}>
+          <summary>{it.q}</summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+)}

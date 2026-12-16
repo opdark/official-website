@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import Icon from '../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { FARMS } from '../../../../data/catalog';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsOurFarms;
+---
+<BaseLayout locale={locale} path={`${FARMS}our-farms/`} title={p.title} description={p.description} arm={armByKey.farms}>
+  <Hero title={p.headline} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.farms.ourFarms}</Fragment></Hero>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <p style="font: 600 clamp(20px,2.2vw,26px)/1.5 var(--font-sans); color: var(--text)">{p.copy}</p>
+      <div class="btn-row mt-32"><a class="btn btn-brand" href={href(locale, `${FARMS}order/`)}>{p.button}<Icon name="arrow" class="arrow" /></a></div>
+    </div>
+  </section>
+</BaseLayout>

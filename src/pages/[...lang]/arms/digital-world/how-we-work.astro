@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import SectionHead from '../../../../components/SectionHead.astro';
+import Icon from '../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { DIGITAL } from '../../../../data/catalog';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalHow;
+---
+<BaseLayout locale={locale} path={`${DIGITAL}how-we-work/`} title={p.title} description={p.description} arm={armByKey.digital}>
+  <Hero title={p.headline} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.digital.howWeWork}</Fragment></Hero>
+  <section class="section alt">
+    <div class="container">
+      <ol class="steps steps-5">
+        {p.steps.map((s) => <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p><p class="mt-8"><strong class="strong">{p.youGet}</strong> {s.get}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2" style="gap:48px">
+      <div><SectionHead title={p.promisesTitle} /><ul class="ticks">{p.promises.map((x) => <li>{x}</li>)}</ul></div>
+      <div><SectionHead title={p.waysTitle} /><ul class="ticks">{p.ways.map((x) => <li>{x}</li>)}</ul>
+        <div class="btn-row mt-32"><a class="btn btn-brand" href={href(locale, `${DIGITAL}start/`)}>{d.menus.digital.button}<Icon name="arrow" class="arrow" /></a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

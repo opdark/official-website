@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../../components/Hero.astro';
+import Icon from '../../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../../i18n';
+import { armByKey } from '../../../../../data/arms';
+import { products, FARMS } from '../../../../../data/catalog';
+import { site } from '../../../../../config/site';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.farmsProduce;
+const filters = [['all', p.all], ['crops', p.crops], ['livestock', p.livestock]] as const;
+---
+<BaseLayout locale={locale} path={`${FARMS}produce/`} title={p.title} description={p.description} arm={armByKey.farms}>
+  <Hero title={p.headline} lead={p.sub} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.farms.produce}</Fragment></Hero>
+  <section class="section">
+    <div class="container">
+      <div class="filters" role="group" aria-label={p.filterLabel} data-filters>
+        {filters.map(([k, label], i) => <button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+      <div class="grid grid-4" data-filter-grid>
+        {products.map(({ key, slug }) => {
+          const x = p.items[key];
+          const info = site.farms.products[key];
+          return (
+            <a class="card card-wash" data-side={x.side} href={href(locale, `${FARMS}produce/${slug}/`)}>
+              <span class="badge">{p[x.side as 'crops' | 'livestock']}</span>
+              <h2 style="font: 700 22px/30px var(--font-sans)">{x.name}</h2>
+              <p>{x.text}</p>
+              {(info.units || info.availability) && (
+                <dl class="kv">
+                  {info.units && <div><dt>{p.unitsLabel}</dt><dd>{info.units[locale]}</dd></div>}
+                  {info.availability && <div><dt>{p.availabilityLabel}</dt><dd>{info.availability[locale]}</dd></div>}
+                </dl>
+              )}
+              <div class="card-foot"><span /><span class="more">{p.view}<Icon name="arrow" class="arrow" /></span></div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('[data-filters]');
+      var cards = document.querySelectorAll('[data-filter-grid] [data-side]');
+      if (!bar) return;
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        var f = b.getAttribute('data-filter');
+        cards.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-side') !== f; });
+      });
+    })();
+  </script>
+</BaseLayout>

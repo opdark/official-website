@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Hero from '../../../../components/Hero.astro';
+import Icon from '../../../../components/Icon.astro';
+import { langPaths, getLocale, t, href } from '../../../../i18n';
+import { armByKey } from '../../../../data/arms';
+import { DIGITAL } from '../../../../data/catalog';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.digitalServices;
+---
+<BaseLayout locale={locale} path={`${DIGITAL}services/`} title={p.title} description={p.description} arm={armByKey.digital}>
+  <Hero title={p.headline} lead={p.sub} bg="dusk" size="md"><Fragment slot="eyebrow">{d.menus.digital.services}</Fragment></Hero>
+  <section class="section">
+    <div class="container grid grid-3">
+      {p.items.map((s, i) => (
+        <div class="card reveal">
+          <span class="num-tile">{String(i + 1).padStart(2, '0')}</span>
+          <h2 style="font: 700 20px/28px var(--font-sans)">{s.title}</h2>
+          <dl class="kv"><div><dt>{p.whoLabel}</dt><dd>{s.who}</dd></div><div><dt>{p.getLabel}</dt><dd>{s.get}</dd></div></dl>
+        </div>
+      ))}
+      <div class="card card-wash reveal">
+        <h2 style="font: 700 20px/28px var(--font-sans)">{p.cta}</h2>
+        <div class="card-foot"><a class="btn btn-brand" href={href(locale, `${DIGITAL}start/`)}>{p.ctaButton}<Icon name="arrow" class="arrow" /></a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

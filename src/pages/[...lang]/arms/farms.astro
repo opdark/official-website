@@ -7,6 +7,7 @@ import Icon from '../../../components/Icon.astro';
 import { langPaths, getLocale, t, href } from '../../../i18n';
 import { armByKey } from '../../../data/arms';
 import { site } from '../../../config/site';
+import { products, FARMS } from '../../../data/catalog';
 
 export const getStaticPaths = langPaths;
 const locale = getLocale(Astro.params.lang);
@@ -22,8 +23,8 @@ const contactFarms = `${href(locale, '/contact/')}?topic=farms`;
   <Hero title={p.hero.title} lead={p.hero.sub} bg="dusk">
     <Fragment slot="eyebrow">{p.hero.eyebrow}</Fragment>
     <div class="btn-row">
-      <a class="btn btn-brand" href="#produce">{p.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
-      <a class="btn btn-outline" href="#farmers">{p.hero.ctaSecondary}</a>
+      <a class="btn btn-brand" href={href(locale, `${FARMS}order/`)}>{p.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
+      <a class="btn btn-outline" href={href(locale, `${FARMS}farmers/`)}>{p.hero.ctaSecondary}</a>
     </div>
   </Hero>
 
@@ -40,12 +41,16 @@ const contactFarms = `${href(locale, '/contact/')}?topic=farms`;
     <div class="container">
       <SectionHead title={p.produceTitle} lead={p.produceIntro} id="produce" />
       <div class="grid grid-4">
-        {p.produce.map((x) => (
-          <div class="card card-wash reveal">
-            <span class="badge">{x.kind}</span>
-            <h3>{x.name}</h3>
-          </div>
-        ))}
+        {products.map(({ key, slug }) => {
+          const x = d.farmsProduce.items[key];
+          return (
+            <a class="card card-wash reveal" href={href(locale, `${FARMS}produce/${slug}/`)}>
+              <span class="badge">{d.farmsProduce[x.side as 'crops' | 'livestock']}</span>
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+            </a>
+          );
+        })}
       </div>
 
       <div class="split mt-48" style="align-items:start">
@@ -79,21 +84,12 @@ const contactFarms = `${href(locale, '/contact/')}?topic=farms`;
     <div class="container grid grid-2" style="gap:48px">
       <div>
         <SectionHead title={p.buyersTitle} lead={p.buyersText} id="buyers" />
-        <a class="btn btn-brand" href={contactFarms}>{p.buyersButton}</a>
+        <a class="btn btn-brand" href={href(locale, `${FARMS}buyers/`)}>{p.buyersButton}</a>
       </div>
       <div class="panel" id="farmers">
         <h3>{p.farmersTitle}</h3>
         <p>{p.farmersText}</p>
-        <OpdForm locale={locale} kind="farms-waitlist" subject="Opdark Farms: farmer waiting list" success={d.newsletter.success}>
-          <div class="form-row">
-            <div class="field"><label for="fw-name">{d.forms.name}</label><input class="input" id="fw-name" name="name" required autocomplete="name" /></div>
-            <div class="field"><label for="fw-phone">{d.forms.phone}</label><input class="input" id="fw-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+233" /></div>
-          </div>
-          <div class="field"><label for="fw-email">{d.forms.email}</label><input class="input" id="fw-email" name="email" type="email" autocomplete="email" /></div>
-          <div class="field"><label for="fw-loc">{p.farmLocation}</label><input class="input" id="fw-loc" name="location" required /></div>
-          <div class="field"><label for="fw-grow">{p.whatYouGrow}</label><input class="input" id="fw-grow" name="produce" /></div>
-          <div><button class="btn btn-brand" type="submit">{p.join}</button></div>
-        </OpdForm>
+        <div class="btn-row mt-24"><a class="btn btn-brand" href={href(locale, `${FARMS}farmers/`)}>{p.farmersButton}<Icon name="arrow" class="arrow" /></a></div>
       </div>
     </div>
   </section>

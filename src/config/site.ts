@@ -52,15 +52,30 @@ export const site = {
     appLinks: { android: null as string | null, ios: null as string | null, web: null as string | null },
     /** Show the "We process" line only once processing is live or dated. */
     processingLive: false,
+    /** Units and availability per product, per language, e.g. { en: 'Per head, per sack', fr: 'À la pièce, au sac' }. Hidden while null. */
+    products: {
+      cabbage: { units: null, availability: null },
+      ginger: { units: null, availability: null },
+      bellPepper: { units: null, availability: null },
+      poultry: { units: null, availability: null },
+    } as Record<'cabbage' | 'ginger' | 'bellPepper' | 'poultry', { units: { en: string; fr: string } | null; availability: { en: string; fr: string } | null }>,
+    /** Farmer FAQ answers (fee, payment, selling rule) and order FAQ (minimum, delivery areas, damage promise). Hidden while empty. */
+    farmerFaq: [] as { en: { q: string; a: string }; fr: { q: string; a: string } }[],
+    orderFaq: [] as { en: { q: string; a: string }; fr: { q: string; a: string } }[],
   },
 
-  /** Digital World platforms: 'live' or 'soon'. */
+  /** Digital World platforms: 'live', 'testing' or 'soon'. */
   platformStatus: {
     agriErp: 'soon',
     pos: 'soon',
     rentals: 'soon',
     savings: 'soon',
-  } as Record<'agriErp' | 'pos' | 'rentals' | 'savings', 'live' | 'soon'>,
+  } as Record<'agriErp' | 'pos' | 'rentals' | 'savings', 'live' | 'testing' | 'soon'>,
+  /** A platform's own address once it is live; its button then says "Get started". */
+  platformLinks: { agriErp: null, pos: null, rentals: null, savings: null } as Record<'agriErp' | 'pos' | 'rentals' | 'savings', string | null>,
+
+  /** Digital "Start a project" form: budget bands, e.g. ['Under ₵10,000', '₵10,000–50,000']. Hidden while null. */
+  budgetBands: null as string[] | null,
 };
 
 export type Site = typeof site;
