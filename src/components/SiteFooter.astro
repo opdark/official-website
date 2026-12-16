@@ -8,7 +8,8 @@ const { locale, arm } = Astro.props;
 const d = t(locale);
 const year = new Date().getFullYear();
 const owner = site.legalName ?? 'Opdark';
-const social = Object.entries(site.social).filter(([, url]) => !!url) as [string, string][];
+// Every network is listed; until its real page is set in site.ts, the link goes to the Opdark home page.
+const social = Object.entries(site.social).map(([k, url]) => ({ key: k, url: url ?? href(locale, '/'), external: !!url }));
 const socialNames: Record<string, string> = { linkedin: 'LinkedIn', facebook: 'Facebook', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
 const logo = arm ? armLogo(arm.token) : 'brand/opdark-logo-on-dark.svg';
 ---
@@ -47,9 +48,14 @@ const logo = arm ? armLogo(arm.token) : 'brand/opdark-logo-on-dark.svg';
           <li>{[site.streetAddress, site.town, site.country].filter(Boolean).join(', ')}</li>
           {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          {social.length > 0 && social.map(([k, url]) => <li><a href={url} rel="noopener">{socialNames[k]}</a></li>)}
         </ul>
       </div>
+      <nav aria-labelledby="f-social">
+        <h2 id="f-social">{d.footer.social}</h2>
+        <ul>
+          {social.map((s) => <li><a href={s.url} rel={s.external ? 'noopener me' : undefined} target={s.external ? '_blank' : undefined}>{socialNames[s.key]}</a></li>)}
+        </ul>
+      </nav>
     </div>
     <div class="bottom">
       <span>© {year} {owner}. {d.footer.rights}</span>

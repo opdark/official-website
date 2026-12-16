@@ -499,7 +499,7 @@ a.card:hover { box-shadow: var(--elevation-2); transform: translateY(-2px); back
 
 /* ---------- Footer (SiteFooter full: always navy, 6px rule) ---------- */
 .site-footer { background: var(--ink-black); border-top: 6px solid var(--arm-primary); color: var(--text-muted); }
-.site-footer .top { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; padding: 64px 0 48px; }
+.site-footer .top { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 32px; padding: 64px 0 48px; }
 .site-footer .brandcol img { height: 26px; width: auto; }
 .site-footer .brandcol p { margin-top: 18px; font: 700 17px/24px var(--font-sans); color: var(--text); max-width: 260px; }
 .site-footer h2 { font: 600 13px/18px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 14px; }

@@ -25,6 +25,7 @@ export const site = {
   /** Registered company name for the copyright line, e.g. 'Opdark Digital World Ltd'. */
   legalName: null as string | null,
 
+  /** Social pages. While a value is null, the footer link points to the Opdark home page. */
   social: {
     linkedin: null as string | null,
     facebook: null as string | null,

@@ -60,7 +60,7 @@ Opdark design system, version `1797444945-f5b1` (16 Dec 2026).
 
 These come from the content doc's “Still open” list. Fill them in `src/config/site.ts` unless noted.
 
-- [ ] **Contact:** street address, phone, WhatsApp, social handles; confirm the reply time (`replyWorkingDays`, currently 2).
+- [ ] **Contact:** street address, phone, WhatsApp; social pages (`social` in `site.ts`: until each is set, its footer link goes to the Opdark home page); confirm the reply time (`replyWorkingDays`, currently 2).
 - [ ] **info@opdark.com:** set up the mailbox before launch. Every form and link uses it.
 - [ ] **Forms:** choose a form service (Formspree, Web3Forms, Basin…) and set `formEndpoint`. Until then, forms open the visitor's email app with the message written out.
 - [ ] **Registered company name** for the copyright line (`legalName`).
