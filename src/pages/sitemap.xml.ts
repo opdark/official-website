@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { locales, href, htmlLang } from '../i18n';
 
 const pages = [
-  '/', '/about/', '/arms/', '/arms/digital-world/', '/arms/farms/', '/arms/finance/',
+  '/', '/about/', '/arms/digital-world/', '/arms/farms/', '/arms/finance/',
   '/arms/logistics/', '/arms/real-estate/', '/foundation/', '/careers/', '/news/',
   '/contact/', '/privacy/', '/terms/',
   '/arms/digital-world/services/', '/arms/digital-world/platforms/',

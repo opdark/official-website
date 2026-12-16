@@ -52,7 +52,7 @@ const foundation = armByKey.foundation;
       <ul>
         {before.map((i) => <li><a class="nav-link" href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
         <li class="nav-item" data-dropdown>
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="arms-panel" style={path.startsWith('/arms/') && !sArm ? 'color: var(--text); font-weight: 600' : undefined}>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="arms-panel">
             {d.nav.arms}<Icon name="chevron" class="chev" />
           </button>
           <div class="nav-panel" id="arms-panel">
@@ -62,7 +62,6 @@ const foundation = armByKey.foundation;
             </div>
             <div class="panel-col">
               <p class="panel-label">{d.menus.armsLabel}</p>
-              <a class="panel-link compact" href={href(locale, '/arms/')} aria-current={path === '/arms/' ? 'page' : undefined}><strong>{d.menus.allArms}</strong></a>
               {businessArms.map((a) => (
                 <a class="panel-link" data-arm={a.token} href={href(locale, a.path)} aria-current={sArm?.key === a.key ? 'page' : undefined}>
                   <strong>{d.armsList[a.key].short}</strong>

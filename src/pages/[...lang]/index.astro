@@ -6,6 +6,7 @@ import SectionHead from '../../components/SectionHead.astro';
 import ArmCard from '../../components/ArmCard.astro';
 import Icon from '../../components/Icon.astro';
 import Logo from '../../components/Logo.astro';
+import Hub from '../../components/Hub.astro';
 import { langPaths, getLocale, t, href, asset } from '../../i18n';
 import { businessArms, armByKey } from '../../data/arms';
 
@@ -19,7 +20,7 @@ const pillars = [d.pillars.build, d.pillars.raise, d.pillars.celebrate];
   <Hero title={h.hero.title} lead={h.hero.sub}>
     <Fragment slot="eyebrow">{h.hero.eyebrow}</Fragment>
     <div class="btn-row">
-      <a class="btn btn-brand" href={href(locale, '/arms/')}>{h.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
+      <a class="btn btn-brand" href="#arms">{h.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
       <a class="btn btn-outline" href={href(locale, '/careers/')}>{h.hero.ctaSecondary}</a>
     </div>
   </Hero>
@@ -40,9 +41,9 @@ const pillars = [d.pillars.build, d.pillars.raise, d.pillars.celebrate];
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="arms-title">
+  <section class="section alt" id="arms" aria-labelledby="arms-title">
     <div class="container">
-      <SectionHead eyebrow={d.nav.arms} title={h.armsTitle} id="arms-title" />
+      <SectionHead eyebrow={d.nav.arms} title={h.armsTitle} lead={d.armsPage.hero.sub} id="arms-title" />
       <div class="grid grid-3">
         {businessArms.map((arm) => <ArmCard locale={locale} arm={arm} />)}
         <a class="card card-wash reveal" data-arm="foundation" href={href(locale, '/foundation/')}>
@@ -52,6 +53,18 @@ const pillars = [d.pillars.build, d.pillars.raise, d.pillars.celebrate];
           <p>{d.armsList.foundation.card}</p>
           <div class="card-foot"><span /><span class="more">{d.common.learnMore}<Icon name="arrow" class="arrow" /></span></div>
         </a>
+      </div>
+
+      <div class="split mt-48" style="align-items:center; padding-top:48px; border-top:1px solid var(--line)">
+        <div>
+          <h3 class="section-title" style="font-size:26px">{d.armsPage.together.title}</h3>
+          <p class="mt-16 prose-lg"><span style="font-size:18px;line-height:30px">{d.armsPage.together.text}</span></p>
+          <h3 class="section-title mt-48" style="font-size:22px">{d.armsPage.roadmap.title}</h3>
+          <ol class="timeline mt-24">
+            {d.armsPage.roadmap.items.map((x) => <li><strong>{x.when}</strong><p>{x.text}</p></li>)}
+          </ol>
+        </div>
+        <div><Hub locale={locale} /></div>
       </div>
     </div>
   </section>

@@ -2,6 +2,9 @@
 import { href, asset, t, type Locale } from '../i18n';
 import { businessArms, armLogo, type Arm } from '../data/arms';
 import { site } from '../config/site';
+// The networks' own logos (Font Awesome Free brand icons, CC BY 4.0), shown in one colour.
+import { faLinkedin, faFacebook, faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons';
+const brandIcons = { linkedin: faLinkedin, facebook: faFacebook, x: faXTwitter, instagram: faInstagram, youtube: faYoutube };
 
 interface Props { locale: Locale; arm?: Arm }
 const { locale, arm } = Astro.props;
@@ -24,7 +27,7 @@ const logo = arm ? armLogo(arm.token) : 'brand/opdark-logo-on-dark.svg';
         <h2 id="f-group">{d.footer.group}</h2>
         <ul>
           <li><a href={href(locale, '/about/')}>{d.nav.about}</a></li>
-          <li><a href={href(locale, '/arms/')}>{d.nav.arms}</a></li>
+          <li><a href={href(locale, '/#arms')}>{d.nav.arms}</a></li>
           <li><a href={href(locale, '/careers/')}>{d.nav.careers}</a></li>
           <li><a href={href(locale, '/news/')}>{d.nav.news}</a></li>
         </ul>
@@ -52,8 +55,17 @@ const logo = arm ? armLogo(arm.token) : 'brand/opdark-logo-on-dark.svg';
       </div>
       <nav aria-labelledby="f-social">
         <h2 id="f-social">{d.footer.social}</h2>
-        <ul>
-          {social.map((s) => <li><a href={s.url} rel={s.external ? 'noopener me' : undefined} target={s.external ? '_blank' : undefined}>{socialNames[s.key]}</a></li>)}
+        <ul class="social-icons">
+          {social.map((s) => {
+            const [w, h, , , path] = brandIcons[s.key as keyof typeof brandIcons].icon;
+            return (
+              <li>
+                <a href={s.url} rel={s.external ? 'noopener me' : undefined} target={s.external ? '_blank' : undefined} aria-label={socialNames[s.key]} title={socialNames[s.key]}>
+                  <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path fill="currentColor" d={Array.isArray(path) ? path.join(' ') : path} /></svg>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

@@ -45,6 +45,7 @@ Opdark design system, version `1797444945-f5b1` (16 Dec 2026).
 - Cards are flat, square, on `surface-2` with a 6px top rule. Controls are 40/45px with 6px corners.
 - Pillars always appear in the order Build, Raise, Celebrate.
 - **Finance** uses the design system's *Trading* colours and logos until the rename lands there (see `src/data/arms.ts`).
+- Footer social logos are the networks' own marks, from Font Awesome Free brand icons (CC BY 4.0, via the `@fortawesome/free-brands-svg-icons` package), shown in one colour. The design system draws no third-party logos itself.
 
 ## Deploying to GitHub Pages
 
