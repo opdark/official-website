@@ -1,0 +1,39 @@
+---
+// Short page for an arm that opens after 2030: what it will do, and a sign-up for updates.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Wordmark from './Wordmark.astro';
+import OpdForm from './OpdForm.astro';
+import Icon from './Icon.astro';
+import { t, href, type Locale } from '../i18n';
+import { armByKey } from '../data/arms';
+
+interface Props { locale: Locale; armKey: 'finance' | 'logistics' | 'realEstate' }
+const { locale, armKey } = Astro.props;
+const d = t(locale);
+const arm = armByKey[armKey];
+const p = d[armKey];
+---
+<BaseLayout locale={locale} path={arm.path} title={p.title} description={p.copy} arm={arm}>
+  <Hero title={p.headline} bg="dusk" size="md">
+    <Fragment slot="eyebrow"><Wordmark /> {d.armsList[armKey].name}<span class="dot">·</span>{d.common.comingAfter2030}</Fragment>
+  </Hero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose-lg"><p>{p.copy}</p><p class="mt-32"><a class="btn btn-outline" href={href(locale, '/arms/')}>{d.futureArm.otherArms}<Icon name="arrow" class="arrow" /></a></p></div>
+      <div class="panel">
+        <h3 id="updates-title">{d.futureArm.updatesTitle}</h3>
+        <p>{d.futureArm.updatesText}</p>
+        <OpdForm locale={locale} kind={`updates-${arm.path.split('/')[2]}`} subject={`Opdark ${d.armsList[armKey].name}: get updates`} success={d.newsletter.success} labelledby="updates-title">
+          <div class="inline-form">
+            <label class="visually-hidden" for="up-email">{d.forms.email}</label>
+            <input class="input" id="up-email" name="email" type="email" required autocomplete="email" placeholder={d.newsletter.placeholder} />
+            <button class="btn btn-brand" type="submit">{d.common.getUpdates}</button>
+          </div>
+        </OpdForm>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

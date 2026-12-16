@@ -1,0 +1,7 @@
+---
+import FutureArmPage from '../../../components/FutureArmPage.astro';
+import { langPaths, getLocale } from '../../../i18n';
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+---
+<FutureArmPage locale={locale} armKey="finance" />

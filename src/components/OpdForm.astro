@@ -1,0 +1,45 @@
+---
+/**
+ * A form that works on a static host.
+ * - If site.formEndpoint is set, it POSTs JSON there and shows the success message.
+ * - Otherwise it opens the visitor's email app with the message written out to site.email.
+ * Without JavaScript it falls back to a plain mailto/endpoint submission.
+ */
+import { site } from '../config/site';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Short id of the form, sent with the data: 'contact', 'newsletter', 'farms-waitlist'… */
+  kind: string;
+  /** Email subject line when no endpoint is set. */
+  subject: string;
+  success: string;
+  class?: string;
+  labelledby?: string;
+}
+const { locale, kind, subject, success, class: cls, labelledby } = Astro.props;
+const d = t(locale);
+const action = site.formEndpoint ?? `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+---
+<form
+  class:list={['form', cls]}
+  method="post"
+  action={action}
+  enctype={site.formEndpoint ? undefined : 'text/plain'}
+  data-opd-form
+  data-kind={kind}
+  data-subject={subject}
+  data-endpoint={site.formEndpoint ?? ''}
+  data-email={site.email}
+  data-success={success}
+  data-error={`${d.forms.errorGeneric} ${site.email}.`}
+  data-mailto-note={d.forms.mailtoNote}
+  data-sending={d.forms.sending}
+  aria-labelledby={labelledby}
+>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="language" value={locale} />
+  <slot />
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

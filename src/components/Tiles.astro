@@ -1,0 +1,12 @@
+---
+// Decorative pixel tiles (the logo mark's rounded squares), fading out.
+const pattern = [
+  0,0,1,0,0,2,0,0,
+  0,1,0,0,1,0,0,1,
+  2,0,0,1,0,0,1,0,
+  0,0,1,0,0,2,0,0,
+  0,1,0,0,1,0,0,1,
+  1,0,0,2,0,0,1,0,
+];
+---
+<div class="tiles" aria-hidden="true">{pattern.map((p) => <i class={p === 1 ? 'on' : p === 2 ? 'lit' : ''} />)}</div>

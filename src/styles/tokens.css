@@ -1,0 +1,245 @@
+/* Opdark — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --electric-blue: #1a4cff; /* Brand primary (Electric Blue). Logo mark, key shapes, fills and buttons, with on-primary text on it (6.0:1). Never text on dark grounds (2.7:1); for blue words use accent-text. */
+  --ink-black: #0b1020; /* Brand Ink Black. The main dark background of decks and pages. */
+  --deep-navy: #111a33; /* Brand Deep Navy. The second dark background, alternating with ink-black. */
+  --frost-white: #eef2f8; /* Brand Frost White. Headings and wordmark on dark grounds. */
+  --surface-0: #0b1020; /* Page or slide background. */
+  --surface-1: #111a33; /* Alternate section background. */
+  --surface-2: #16213f; /* Cards and panels on surface-0 or surface-1. */
+  --text: #eef2f8; /* Headings and primary text on any surface. */
+  --text-muted: #b8c4da; /* Body copy on any surface. */
+  --text-subtle: #8a97b3; /* Captions, dates and footers. */
+  --accent-text: #7e98ff; /* Eyebrows, links, icons and highlighted words: light blue on dark (5.9:1 or more), Electric Blue on light (5.2:1 or more). */
+  --line: #26324f; /* Hairlines, table rules and dividers. */
+  --on-primary: #ffffff; /* Text and icons on electric-blue and on every arm's -primary fill (5.6:1 or more). */
+  --group-primary: #1a4cff; /* Opdark Group primary: the brand navy (#0B1020, Ink Black) on light pages; Electric Blue on dark pages, where the navy is already the background. Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. */
+  --group-text: #7e98ff; /* Opdark Group colour for words, links and eyebrows: navy #0B1020 on light (16.5:1 or more), light blue #7E98FF on dark (5.4:1 or more). */
+  --group-tint: #1b2651; /* Opdark Group soft background for badges, callouts and highlighted rows. Put group-text on it. */
+  --digital-world-primary: #0264bf; /* Opdark Digital World primary (blue). Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. Not for small text on dark grounds. */
+  --digital-world-text: #4ea2f1; /* Opdark Digital World colour for words, links and eyebrows on any surface (#4EA2F1 on dark, #0264BF on light; 4.5:1 or more). */
+  --digital-world-tint: #152a3e; /* Opdark Digital World soft background for badges, callouts and highlighted rows. Put digital-world-text on it. */
+  --farms-primary: #097b1b; /* Opdark Farms primary (green). Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. Not for small text on dark grounds. */
+  --farms-text: #0fb729; /* Opdark Farms colour for words, links and eyebrows on any surface (#0FB729 on dark, #097B1B on light; 4.5:1 or more). */
+  --farms-tint: #102f15; /* Opdark Farms soft background for badges, callouts and highlighted rows. Put farms-text on it. */
+  --trading-primary: #866013; /* Opdark Trading primary (gold). Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. Not for small text on dark grounds. */
+  --trading-text: #cd931d; /* Opdark Trading colour for words, links and eyebrows on any surface (#CD931D on dark, #866013 on light; 4.5:1 or more). */
+  --trading-tint: #322711; /* Opdark Trading soft background for badges, callouts and highlighted rows. Put trading-text on it. */
+  --logistics-primary: #6246d4; /* Opdark Logistics (transport, freight, warehousing and delivery) primary (indigo violet): #4402B8 on light pages; #6246D4 on dark pages, where the deep violet would vanish. Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. */
+  --logistics-text: #a292e6; /* Opdark Logistics colour for words, links and eyebrows on any surface (#A292E6 on dark, #4402B8 on light; 4.5:1 or more). */
+  --logistics-tint: #2a1e5b; /* Opdark Logistics soft background for badges, callouts and highlighted rows. Put logistics-text on it. */
+  --real-estate-primary: #b24039; /* Opdark Real Estate primary (brick red). Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. Not for small text on dark grounds. */
+  --real-estate-text: #d88984; /* Opdark Real Estate colour for words, links and eyebrows on any surface (#D88984 on dark, #B24039 on light; 4.5:1 or more). */
+  --real-estate-tint: #481b18; /* Opdark Real Estate soft background for badges, callouts and highlighted rows. Put real-estate-text on it. */
+  --foundation-primary: #037373; /* Opdark Foundation primary (teal). Fills, buttons, card top rules, charts and statement slides. Text on it: on-primary. Not for small text on dark grounds. */
+  --foundation-text: #0eafaf; /* Opdark Foundation colour for words, links and eyebrows on any surface (#0EAFAF on dark, #037373 on light; 4.5:1 or more). */
+  --foundation-tint: #0f2d2d; /* Opdark Foundation soft background for badges, callouts and highlighted rows. Put foundation-text on it. */
+  --success: #15803d; /* Success: done, paid, approved, live. Fills: badges, solid buttons, icons on their own. White text on it reads 5.0:1. Always pair with an icon or a word, never colour alone. */
+  --success-text: #4ade80; /* Success words and icons on page, card and success-tint surfaces (4.7:1 on light pages, 9.9:1 on dark cards). */
+  --success-tint: #0e2a22; /* Background of success alerts, toasts and highlighted rows, with text and success-text on it. */
+  --success-line: #1e5a3c; /* Border of success-tint boxes. */
+  --warning: #b45309; /* Warning: needs attention soon, due, low stock. Fills: badges, solid buttons, icons on their own. White text on it reads 5.0:1. Always pair with an icon or a word, never colour alone. */
+  --warning-text: #fbbf24; /* Warning words and icons on page, card and warning-tint surfaces (4.7:1 on light pages, 10.3:1 on dark cards). */
+  --warning-tint: #2c2111; /* Background of warning alerts, toasts and highlighted rows, with text and warning-text on it. */
+  --warning-line: #6b4a12; /* Border of warning-tint boxes. */
+  --error: #c81e1e; /* Error: failed, overdue, destructive actions. Fills: badges, solid buttons, icons on their own. White text on it reads 5.7:1. Always pair with an icon or a word, never colour alone. */
+  --error-text: #f87171; /* Error words and icons on page, card and error-tint surfaces (5.4:1 on light pages, 6.2:1 on dark cards). */
+  --error-tint: #311722; /* Background of error alerts, toasts and highlighted rows, with text and error-text on it. */
+  --error-line: #7a2530; /* Border of error-tint boxes. */
+  --info: #1a4cff; /* Info: neutral news and tips. Fills: badges, solid buttons, icons on their own. White text on it reads 6.0:1. Always pair with an icon or a word, never colour alone. */
+  --info-text: #7e98ff; /* Info words and icons on page, card and info-tint surfaces (5.6:1 on light pages, 6.4:1 on dark cards). */
+  --info-tint: #16224d; /* Background of info alerts, toasts and highlighted rows, with text and info-text on it. */
+  --info-line: #2f4699; /* Border of info-tint boxes. */
+  --elevation-0: none; /* Flat: the page, bordered cards and table rows. Opdark cards stay flat. */
+  --elevation-1: 0 1px 2px rgba(0,0,0,.45); /* Inputs, outline buttons and chips. */
+  --elevation-2: inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); /* Cards that lift on hover; sticky table headers. */
+  --elevation-3: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.45), 0 8px 16px -2px rgba(0,0,0,.55); /* Menus, popovers, selects, comboboxes and tooltips. On dark pages, on surface-2. */
+  --elevation-4: inset 0 1px 0 rgba(255,255,255,.07), 0 4px 8px rgba(0,0,0,.45), 0 16px 32px -4px rgba(0,0,0,.65); /* Sheets and toasts. On dark pages, on surface-2. */
+  --elevation-5: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 16px rgba(0,0,0,.5), 0 24px 48px -8px rgba(0,0,0,.75); /* Dialogs and the command palette: the highest layer. On dark pages, on surface-2. */
+}
+[data-theme="light"] {
+  --electric-blue: #1a4cff;
+  --ink-black: #0b1020;
+  --deep-navy: #111a33;
+  --frost-white: #eef2f8;
+  --surface-0: #f6f8fc;
+  --surface-1: #fdfeff;
+  --surface-2: #eaf0fa;
+  --text: #0b1020;
+  --text-muted: #3e4a63;
+  --text-subtle: #5b6780;
+  --accent-text: #1a4cff;
+  --line: #cbd5e6;
+  --on-primary: #ffffff;
+  --group-primary: #0b1020;
+  --group-text: #0b1020;
+  --group-tint: #e4e7f1;
+  --digital-world-primary: #0264bf;
+  --digital-world-text: #0264bf;
+  --digital-world-tint: #dbe9f5;
+  --farms-primary: #097b1b;
+  --farms-text: #097b1b;
+  --farms-tint: #d7f3dc;
+  --trading-primary: #866013;
+  --trading-text: #866013;
+  --trading-tint: #f1e6d0;
+  --logistics-primary: #4402b8;
+  --logistics-text: #4402b8;
+  --logistics-tint: #ebe4f7;
+  --real-estate-primary: #b24039;
+  --real-estate-text: #b24039;
+  --real-estate-tint: #f6e3e2;
+  --foundation-primary: #037373;
+  --foundation-text: #037373;
+  --foundation-tint: #c6efef;
+  --success: #15803d;
+  --success-text: #15803d;
+  --success-tint: #edf8f1;
+  --success-line: #a9ddbb;
+  --warning: #b45309;
+  --warning-text: #b45309;
+  --warning-tint: #fdf5e8;
+  --warning-line: #f2cd95;
+  --error: #c81e1e;
+  --error-text: #c81e1e;
+  --error-tint: #fdeeee;
+  --error-line: #f3b4b4;
+  --info: #1a4cff;
+  --info-text: #1a4cff;
+  --info-tint: #eef2ff;
+  --info-line: #b7c6ff;
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(11,16,32,.06);
+  --elevation-2: 0 1px 2px rgba(11,16,32,.06), 0 2px 6px rgba(11,16,32,.07);
+  --elevation-3: 0 2px 4px rgba(11,16,32,.06), 0 8px 16px -2px rgba(11,16,32,.11);
+  --elevation-4: 0 4px 8px rgba(11,16,32,.06), 0 16px 32px -4px rgba(11,16,32,.15);
+  --elevation-5: 0 8px 16px rgba(11,16,32,.08), 0 24px 48px -8px rgba(11,16,32,.22);
+}
+:root {
+  --space-2: 8px; /* Tight gaps inside a line or pill. */
+  --space-4: 16px; /* Gap between a heading and its text. */
+  --space-6: 24px; /* Gap between cards in a row; eyebrow to heading. */
+  --space-8: 32px; /* Gap between card rows; card padding sides. */
+  --space-12: 48px; /* Section spacing; heading to content. */
+  --space-32: 128px; /* Slide margin on a 1920×1080 canvas. */
+  --radius-none: 0px; /* Cards, slabs and colour blocks: Opdark is square-edged. */
+  --radius-sm: 6px; /* Pixel tiles echoing the logo mark; small pills. */
+  --radius-md: 12px; /* Labels and badges. */
+  --gradient-aurora: radial-gradient(60% 80% at 90% 0%, rgba(26,76,255,.55), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(68,2,184,.45), transparent 70%), #0b1020; /* Hero 1, Midnight aurora: the default for navy heroes and bands. Blue light from the top corner, violet from below. White text and accent-text read on it at any point. Class opd-bg-aurora. */
+  --gradient-horizon: radial-gradient(70% 45% at 50% 100%, rgba(126,152,255,.65), transparent 70%), linear-gradient(180deg, #0b1020 0%, #0b1020 45%, #13235c 100%); /* Hero 2, Horizon glow: light rising from the bottom edge. Launches, sign-up and Foundation pages. Keep text in the top two thirds. Class opd-bg-horizon. */
+  --gradient-sweep: linear-gradient(120deg, #0b1020 0%, #0f2a8f 55%, #1a4cff 80%, #4402b8 100%); /* Hero 3, Electric sweep: navy into Electric Blue into violet. Bold calls to action and banners, at most one per page. White text only (5.9:1 or more everywhere). Class opd-bg-sweep. */
+  --gradient-dusk: radial-gradient(70% 90% at 100% 100%, rgba(26,76,255,.6), transparent 70%), radial-gradient(40% 50% at 10% 0%, rgba(26,76,255,.25), transparent 70%), #0b1020; /* Hero 5, Arm dusk: navy into the arm's colour from the bottom corner, for each arm's own pages. This value is the Group's (Electric Blue); class opd-bg-dusk with data-arm takes the arm's primary. */
+  --gradient-daybreak: radial-gradient(55% 75% at 95% 0%, rgba(26,76,255,.22), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(68,2,184,.12), transparent 70%), linear-gradient(#ffffff, #eef2fb); /* Hero 8, Daybreak: a soft blue wash for heroes on light pages and app welcome screens, with text and accent-text. Class opd-bg-daybreak, which uses gradient-daybreak-dark in the dark theme. */
+  --gradient-daybreak-dark: radial-gradient(55% 75% at 95% 0%, rgba(26,76,255,.3), transparent 70%), linear-gradient(180deg, #111a33, #0b1020); /* Daybreak in the dark theme: a soft navy with blue light from the top corner. */
+  --gradient-card-frost: linear-gradient(160deg, #fdfeff 40%, #e8eeff); /* Card A, Frost: surface into pale blue, for everyday cards, with a line border. Class opd-card-frost, which uses gradient-card-frost-dark in the dark theme. */
+  --gradient-card-frost-dark: linear-gradient(160deg, #111a33 40%, #1b2a5c); /* Frost in the dark theme: surface-1 into deep blue. */
+  --gradient-card-wash: linear-gradient(150deg, rgba(26,76,255,.12), #fdfeff 60%); /* Card B, Arm wash: the arm's tint from the top corner, for cards about one arm. This value is the Group's; class opd-card-wash with data-arm takes the arm's colour. Dark theme: gradient-card-wash-dark. */
+  --gradient-card-wash-dark: linear-gradient(150deg, rgba(26,76,255,.28), #111a33 60%); /* Arm wash in the dark theme. */
+  --gradient-card-edge: linear-gradient(120deg, #1a4cff, #4402b8, #037373); /* Card C, Lit edge: a gradient border for the featured or recommended card, one per group of cards. Class opd-card-edge, which uses gradient-card-edge-dark in the dark theme. */
+  --gradient-card-edge-dark: linear-gradient(120deg, #7e98ff, #a292e6, #0eafaf); /* Lit edge in the dark theme: the arms' lighter text colours. */
+  --gradient-card-glow: radial-gradient(80% 90% at 100% 0%, rgba(26,76,255,.5), transparent 70%), #0b1020; /* Card E, Deep glow: navy with blue light in a corner, for one standout card per page (a promotion, a call to action). White text. Class opd-card-glow, which uses gradient-card-glow-dark in the dark theme. */
+  --gradient-card-glow-dark: radial-gradient(80% 90% at 100% 0%, rgba(26,76,255,.55), transparent 70%), #111a33; /* Deep glow in the dark theme, on surface-1 so it still lifts off the page. */
+  --font-display: "Opdark Display", Arial, sans-serif;
+  --font-sans: "Opdark Text", "Segoe UI", Arial, sans-serif;
+  --text-display-xl: 700 120px/120px var(--font-display); /* Opdark Display Bold. Cover and statement slides; one short line. */
+  --text-heading-1: 700 72px/76px var(--font-display); /* Opdark Display Bold. Slide titles. Wide letters: keep titles to about 24 characters a line. */
+  --text-heading-2: 600 44px/48px var(--font-display); /* Opdark Display SemiBold. Section and card headings. */
+  --text-eyebrow: 600 24px/28px var(--font-display); /* Opdark Display SemiBold, in capitals, accent-text colour. 'Opdark' itself is the wordmark image. */
+  --text-body-lg: 400 32px/45px var(--font-sans); /* Opdark Text Regular. Lead paragraphs on slides. */
+  --text-body: 400 24px/35px var(--font-sans); /* Opdark Text Regular. Body text on slides; the smallest size on a 1920×1080 slide. */
+  --text-doc-title: 700 40px/44px var(--font-display); /* Opdark Display Bold. Page and document titles: the only Opdark Display in a document. */
+  --text-doc-heading: 600 26px/32px var(--font-sans); /* Opdark Text SemiBold. Section headings in documents and web pages: headings and content share one face; only the title is Opdark Display. */
+  --text-doc-body: 400 16px/26px var(--font-sans); /* Opdark Text Regular. Body text in documents, web pages and apps (11–12 pt in Word). */
+  --text-doc-small: 400 14px/20px var(--font-sans); /* Opdark Text Regular. Captions, table text, form labels and help text. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 120px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 45px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 35px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.doc-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.doc-heading {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.doc-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.doc-small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Opdark Display";
+  src: url("../assets/fonts/OpdarkDisplay-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Opdark Text";
+  src: url("../assets/fonts/OpdarkText-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Opdark Text";
+  src: url("../assets/fonts/OpdarkText-Italic-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}

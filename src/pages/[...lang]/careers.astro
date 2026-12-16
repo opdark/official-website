@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths, getLocale, t } from '../../i18n';
+import { site } from '../../config/site';
+
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.careers;
+const cvHref = `mailto:${site.email}?subject=${encodeURIComponent(p.cvSubject)}`;
+---
+<BaseLayout locale={locale} path="/careers/" title={p.title} description={p.description}>
+  <Hero title={p.hero.title} lead={p.hero.sub}>
+    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{p.hero.eyebrow}</Fragment>
+    <div class="btn-row"><a class="btn btn-brand" href="#roles">{p.hero.cta}<Icon name="arrow" class="arrow" /></a></div>
+  </Hero>
+
+  <section class="section" aria-labelledby="means">
+    <div class="container">
+      <SectionHead title={p.meansTitle} id="means" />
+      <div class="grid grid-4">
+        {p.means.map((x) => <div class="card reveal"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container grid grid-2" style="gap:64px">
+      <div>
+        <SectionHead title={p.howTitle} />
+        <ul class="ticks">{p.how.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <SectionHead title={p.launchTitle} />
+        <p class="prose-lg"><span style="font-size:18px;line-height:30px">{p.launchText}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy" data-theme="dark" aria-labelledby="pledge">
+    <div class="container split">
+      <SectionHead title={p.pledgeTitle} id="pledge" />
+      <ol class="pledge">{p.pledge.map((x) => <li>{x}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="roles">
+    <div class="container">
+      <SectionHead title={p.rolesTitle} id="roles" />
+      <div class="card card-glow" data-theme="dark" style="max-width:760px">
+        <p class="strong" style="font-size:18px;line-height:28px">{p.noRoles}</p>
+        <div class="btn-row mt-16"><a class="btn btn-brand" href={cvHref}><Icon name="mail" class="arrow" />{p.sendCv}</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

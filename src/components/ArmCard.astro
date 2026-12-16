@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { href, t, type Locale } from '../i18n';
+import { armLogo, type Arm } from '../data/arms';
+interface Props { locale: Locale; arm: Arm; showLogo?: boolean }
+const { locale, arm, showLogo = true } = Astro.props;
+const d = t(locale);
+const a = d.armsList[arm.key];
+const status = arm.key === 'farms' ? 'success' : undefined;
+---
+<a class="card reveal" data-arm={arm.token} href={href(locale, arm.path)}>
+  {showLogo && <Logo class="arm-logo" dark={armLogo(arm.token, 'dark')} light={armLogo(arm.token, 'light')} />}
+  <h3>{a.short}</h3>
+  <p class="tagline">{a.tagline}</p>
+  <p>{a.card}</p>
+  <div class="card-foot">
+    {a.status ? <span class:list={['badge', status && `badge-${status}`]}>{a.status}</span> : <span />}
+    <span class="more">{d.common.learnMore}<Icon name="arrow" class="arrow" /></span>
+  </div>
+</a>

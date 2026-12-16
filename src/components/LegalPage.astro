@@ -1,0 +1,35 @@
+---
+// DocumentLayout pattern: the title is the only Opdark Display; the rest is Opdark Text.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+import { site } from '../config/site';
+
+interface Props { locale: Locale; kind: 'privacy' | 'terms' }
+const { locale, kind } = Astro.props;
+const d = t(locale);
+const p = d[kind];
+const updated = new Date('2026-12-16').toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout locale={locale} path={`/${kind}/`} title={p.title} newsletter={false}>
+  <section class="section">
+    <div class="container">
+      <article class="doc">
+        <h1 style="font-family: var(--font-display)">{p.heading}</h1>
+        <p class="meta">{p.updated}: {updated}</p>
+        {!site.legalReviewed && <div class="alert warning mt-24"><Icon name="info" /><p>{d.common.legalDraft}</p></div>}
+        {p.sections.map((s, i) => (
+          <>
+            <h2>{s.h}</h2>
+            {s.p.map((para, j) => (
+              <p>
+                {para}
+                {i === p.sections.length - 1 && j === s.p.length - 1 && <> <a href={`mailto:${site.email}`}>{site.email}</a>.</>}
+              </p>
+            ))}
+          </>
+        ))}
+      </article>
+    </div>
+  </section>
+</BaseLayout>

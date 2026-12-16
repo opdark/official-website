@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { langPaths, getLocale, t } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const a = d.about;
+const pillars = [d.pillars.build, d.pillars.raise, d.pillars.celebrate];
+---
+<BaseLayout locale={locale} path="/about/" title={a.title} description={a.description}>
+  <Hero title={a.hero.title} lead={a.hero.sub} size="md">
+    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{a.hero.eyebrow}</Fragment>
+  </Hero>
+
+  <section class="section" aria-labelledby="story">
+    <div class="container split">
+      <SectionHead title={a.story.title} id="story" />
+      <div class="prose-lg">{a.story.paragraphs.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container grid grid-3">
+      {[a.purpose, a.mission, a.vision].map((x) => (
+        <div class="card reveal">
+          <h2 style="font: 700 22px/30px var(--font-sans)">{x.title}</h2>
+          <p>{x.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pillars">
+    <div class="container">
+      <SectionHead title={a.pillarsTitle} id="pillars" />
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <div class="pillar reveal">
+            <div class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{p.title}</h3>
+            <p class="theme">{p.theme}</p>
+            <p class="adinkra">{p.adinkra}</p>
+            <p>{p.long}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="values">
+    <div class="container">
+      <SectionHead title={a.values.title} id="values" />
+      <div class="grid grid-3">
+        {a.values.items.map((v, i) => (
+          <div class:list={['card reveal', i === 0 && 'card-glow']} data-theme={i === 0 ? 'dark' : undefined}>
+            <span class="num-tile">{i + 1}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-32 strong">{a.values.note}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="decide">
+    <div class="container split">
+      <SectionHead title={a.decide.title} id="decide" />
+      <div class="rows">
+        {a.decide.items.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy" data-theme="dark" aria-labelledby="ambition">
+    <div class="container split">
+      <SectionHead title={a.ambition.title} id="ambition" />
+      <div>
+        <ul class="ticks">{a.ambition.items.map((x) => <li>{x}</li>)}</ul>
+        <p class="mt-32"><strong class="strong">{a.ambition.onTheWayLabel}</strong> {a.ambition.onTheWay}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who">
+    <div class="container split">
+      <SectionHead title={a.who.title} id="who" />
+      <div class="prose-lg"><p>{a.who.text}</p></div>
+    </div>
+  </section>
+</BaseLayout>

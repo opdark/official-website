@@ -1,0 +1,6 @@
+---
+// "Opdark" in a heading, eyebrow or title is the approved wordmark image, never typed.
+import Logo from './Logo.astro';
+interface Props { class?: string }
+---
+<Logo class:list={['wordmark', Astro.props.class]} dark="brand/opdark-wordmark-on-dark.svg" light="brand/opdark-wordmark-on-light.svg" alt="Opdark" width={863} height={122} />

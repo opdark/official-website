@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import Wordmark from '../../../components/Wordmark.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import ArmCard from '../../../components/ArmCard.astro';
+import { langPaths, getLocale, t, href, asset } from '../../../i18n';
+import { arms, businessArms } from '../../../data/arms';
+
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.armsPage;
+
+// Hub: Group in the middle, the six parts clockwise from the top.
+const nodes = arms.map((arm, i) => {
+  const angle = (-90 + i * 60) * (Math.PI / 180);
+  return { arm, x: 50 + 38 * Math.cos(angle), y: 50 + 38 * Math.sin(angle) };
+});
+---
+<BaseLayout locale={locale} path="/arms/" title={p.title} description={p.description}>
+  <Hero title={p.hero.title} lead={p.hero.sub} size="md">
+    <Fragment slot="eyebrow"><Wordmark /><span class="dot">·</span>{p.hero.eyebrow}</Fragment>
+  </Hero>
+
+  <section class="section" aria-labelledby="together">
+    <div class="container split" style="align-items:center">
+      <div class="section-head" style="position:static">
+        <h2 class="section-title" id="together">{p.together.title}</h2>
+        <p class="section-lead">{p.together.text}</p>
+      </div>
+      <div>
+        <div class="hub" role="img" aria-label={`${p.together.hubCenter}: ${arms.map((a) => d.armsList[a.key].short).join(', ')}`}>
+          <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">
+            {nodes.map((n) => <line x1="50" y1="50" x2={n.x} y2={n.y} />)}
+            {nodes.map((n, i) => { const m = nodes[(i + 1) % nodes.length]; return <line class="lit" x1={n.x} y1={n.y} x2={m.x} y2={m.y} />; })}
+          </svg>
+          <div class="hub-center" data-theme="dark">
+            <img src={asset('brand/opdark-logo-group-on-dark.svg')} alt="" width="1065" height="148" />
+            <span>{p.together.hubCenter}</span>
+          </div>
+          {nodes.map((n) => (
+            <a class="hub-node" data-arm={n.arm.token} href={href(locale, n.arm.path)} style={`left:${n.x.toFixed(2)}%;top:${n.y.toFixed(2)}%`}>
+              <strong>{d.armsList[n.arm.key].short}</strong>
+              <span>{d.armsList[n.arm.key].status || d.armsList[n.arm.key].tagline}</span>
+            </a>
+          ))}
+        </div>
+        <ul class="hub-list">
+          {arms.map((arm) => (
+            <li class="card" data-arm={arm.token} style="padding:16px 20px">
+              <a href={href(locale, arm.path)} style="color:var(--text);font-weight:700;text-decoration:none">{d.armsList[arm.key].short}</a>
+              <span class="tagline">{d.armsList[arm.key].tagline}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="roadmap">
+    <div class="container split">
+      <SectionHead title={p.roadmap.title} id="roadmap" />
+      <ol class="timeline">
+        {p.roadmap.items.map((x) => <li><strong>{x.when}</strong><p>{x.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cards">
+    <div class="container">
+      <SectionHead title={p.cardsTitle} id="cards" />
+      <div class="grid grid-3">
+        {businessArms.map((arm) => <ArmCard locale={locale} arm={arm} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

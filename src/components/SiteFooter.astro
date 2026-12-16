@@ -1,0 +1,62 @@
+---
+import { href, asset, t, type Locale } from '../i18n';
+import { businessArms, armLogo, type Arm } from '../data/arms';
+import { site } from '../config/site';
+
+interface Props { locale: Locale; arm?: Arm }
+const { locale, arm } = Astro.props;
+const d = t(locale);
+const year = new Date().getFullYear();
+const owner = site.legalName ?? 'Opdark';
+const social = Object.entries(site.social).filter(([, url]) => !!url) as [string, string][];
+const socialNames: Record<string, string> = { linkedin: 'LinkedIn', facebook: 'Facebook', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
+const logo = arm ? armLogo(arm.token) : 'brand/opdark-logo-on-dark.svg';
+---
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="top">
+      <div class="brandcol">
+        <img src={asset(logo)} alt="Opdark" width="1065" height="148" />
+        <p>{d.common.tagline}</p>
+      </div>
+      <nav aria-labelledby="f-group">
+        <h2 id="f-group">{d.footer.group}</h2>
+        <ul>
+          <li><a href={href(locale, '/about/')}>{d.nav.about}</a></li>
+          <li><a href={href(locale, '/arms/')}>{d.nav.arms}</a></li>
+          <li><a href={href(locale, '/careers/')}>{d.nav.careers}</a></li>
+          <li><a href={href(locale, '/news/')}>{d.nav.news}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-arms">
+        <h2 id="f-arms">{d.footer.armsCol}</h2>
+        <ul>
+          {businessArms.map((a) => <li><a href={href(locale, a.path)}>{d.armsList[a.key].short}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-foundation">
+        <h2 id="f-foundation">{d.footer.foundationCol}</h2>
+        <ul>
+          <li><a href={href(locale, '/foundation/#programmes')}>{d.footer.programmes}</a></li>
+          <li><a href={href(locale, '/foundation/#get-involved')}>{d.footer.getInvolved}</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>{d.footer.contactCol}</h2>
+        <ul>
+          <li>{[site.streetAddress, site.town, site.country].filter(Boolean).join(', ')}</li>
+          {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {social.length > 0 && social.map(([k, url]) => <li><a href={url} rel="noopener">{socialNames[k]}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {year} {owner}. {d.footer.rights}</span>
+      <nav aria-label="Legal">
+        <a href={href(locale, '/privacy/')}>{d.footer.privacy}</a>
+        <a href={href(locale, '/terms/')}>{d.footer.terms}</a>
+      </nav>
+    </div>
+  </div>
+</footer>

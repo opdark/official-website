@@ -1,0 +1,51 @@
+---
+// GitHub Pages serves this one file for every missing address, so it holds both
+// languages and shows French when the address starts with /fr/.
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Tiles from '../components/Tiles.astro';
+import { t, href, asset, locales } from '../i18n';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Opdark | 404</title>
+    <script is:inline>(function(){var t;try{t=localStorage.getItem('opd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+    <link rel="icon" type="image/svg+xml" href={asset('brand/opdark-mark.svg')} />
+  </head>
+  <body>
+    <header class="site-header" data-theme="dark"><div class="container bar"><a class="brand" href={href('en', '/')}><img src={asset('brand/opdark-logo-on-dark.svg')} alt="Opdark" width="1065" height="148" /></a></div></header>
+    <main id="main">
+      {locales.map((l) => {
+        const d = t(l);
+        return (
+          <section class="hero opd-bg-aurora" data-lang-block={l} hidden={l !== 'en'} lang={l}>
+            <Tiles />
+            <div class="container"><div class="hero-inner">
+              <p class="eyebrow">404</p>
+              <h1>{d.notFound.title}</h1>
+              <p class="lead">{d.notFound.copy}</p>
+              <div class="btn-row">
+                <a class="btn btn-brand" href={href(l, '/')}>{d.notFound.home}</a>
+                <a class="btn btn-outline" href={href(l, '/contact/')}>{d.notFound.contact}</a>
+              </div>
+            </div></div>
+          </section>
+        );
+      })}
+    </main>
+    <script is:inline>
+      (function () {
+        var fr = /\/fr(\/|$)/.test(location.pathname);
+        if (!fr) return;
+        document.documentElement.lang = 'fr';
+        document.querySelector('[data-lang-block="en"]').hidden = true;
+        document.querySelector('[data-lang-block="fr"]').hidden = false;
+        var b = document.querySelector('.brand'); if (b) b.href = b.href.replace(/\/?$/, '/fr/');
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import OpdForm from '../../components/OpdForm.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths, getLocale, t } from '../../i18n';
+import { armByKey } from '../../data/arms';
+
+export const getStaticPaths = langPaths;
+const locale = getLocale(Astro.params.lang);
+const d = t(locale);
+const p = d.foundation;
+const arm = armByKey.foundation;
+const roles = Object.entries(p.pledgeRoles);
+---
+<BaseLayout locale={locale} path={arm.path} title={p.title} description={p.description} arm={arm}>
+  <Hero title={p.hero.title} lead={p.hero.sub} bg="horizon">
+    <Fragment slot="eyebrow"><Wordmark /> {d.armsList.foundation.name}<span class="dot">·</span>{p.hero.eyebrow}</Fragment>
+    <div class="btn-row">
+      <a class="btn btn-brand" href="#programmes">{p.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
+      <a class="btn btn-outline" href="#get-involved">{p.hero.ctaSecondary}</a>
+    </div>
+  </Hero>
+
+  <section class="section" aria-labelledby="programmes">
+    <div class="container">
+      <SectionHead title={p.programmesTitle} id="programmes" />
+      <div class="grid grid-3">
+        {p.programmes.map((x, i) => (
+          <div class="card reveal"><span class="num-tile">{i + 1}</span><h3>{x.title}</h3><p>{x.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="promises">
+    <div class="container split">
+      <div class="section-head">
+        <h2 class="section-title" id="promises">{p.promisesTitle}</h2>
+        <h3 class="mt-32" style="font: 700 18px/26px var(--font-sans)">{p.fundedTitle}</h3>
+        <p class="mt-8">{p.fundedText}</p>
+      </div>
+      <div class="rows">{p.promises.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="get-involved">
+    <div class="container">
+      <SectionHead title={p.involvedTitle} id="get-involved" />
+      <div class="grid grid-3">
+        {p.involved.map((x) => <div class="card plain reveal"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+
+      <div class="panel mt-48" style="max-width:760px">
+        <h3 id="pledge-title">{p.pledgeTitle}</h3>
+        <div class="alert mt-16"><Icon name="info" /><p>{p.pledgeText}</p></div>
+        <OpdForm locale={locale} kind="foundation-pledge" subject="Opdark Foundation: pledge" success={d.newsletter.success} labelledby="pledge-title">
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend class="label" style="margin-bottom:8px">{p.pledgeAs}</legend>
+            <div class="radio-row">
+              {roles.map(([k, label], i) => (
+                <label><input type="radio" name="role" value={label} checked={i === 2} />{label}</label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="field"><label for="pl-name">{d.forms.name}</label><input class="input" id="pl-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="pl-email">{d.forms.email}</label><input class="input" id="pl-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="field"><label for="pl-msg">{d.forms.message}</label><textarea class="textarea" id="pl-msg" name="message" rows="4"></textarea></div>
+          <div><button class="btn btn-brand" type="submit">{p.pledgeButton}</button></div>
+        </OpdForm>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

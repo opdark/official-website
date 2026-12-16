@@ -1,0 +1,71 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { t, href, asset, locales, defaultLocale, htmlLang, ogLocale, type Locale } from '../i18n';
+import type { Arm } from '../data/arms';
+
+interface Props {
+  locale: Locale;
+  /** Language-neutral path, e.g. '/about/'. */
+  path: string;
+  title: string;
+  description?: string;
+  arm?: Arm;
+  newsletter?: boolean;
+  noindex?: boolean;
+}
+const { locale, path, title, description, arm, newsletter = true, noindex = false } = Astro.props;
+const d = t(locale);
+const desc = description ?? d.meta.defaultDescription;
+const abs = (p: string) => new URL(p, Astro.site).toString();
+const canonical = abs(href(locale, path));
+---
+<!doctype html>
+<html lang={htmlLang[locale]} data-theme="dark" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={abs(href(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href(defaultLocale, path))} />
+    <link rel="icon" type="image/svg+xml" href={asset('brand/opdark-mark.svg')} />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Opdark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Theme before first paint: the visitor's saved choice, else their system setting, else dark.
+      (function () {
+        var d = document.documentElement, t;
+        d.classList.remove('no-js');
+        try { t = localStorage.getItem('opd-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body data-arm={arm?.token}>
+    <a class="skip-link" href="#main">{d.common.skipToContent}</a>
+    <SiteHeader locale={locale} path={path} arm={arm} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {newsletter && <Newsletter locale={locale} />}
+    <SiteFooter locale={locale} arm={arm} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+// An approved logo file in both theme versions; CSS shows the one that matches
+// the nearest data-theme (dark grounds get the on-dark file, light the on-light).
+import { asset } from '../i18n';
+interface Props { dark: string; light: string; alt?: string; class?: string; width?: number; height?: number }
+const { dark, light, alt = '', class: cls, width = 1065, height = 148 } = Astro.props;
+---
+<img class:list={['only-dark', cls]} src={asset(dark)} alt={alt} width={width} height={height} />
+<img class:list={['only-light', cls]} src={asset(light)} alt={alt} width={width} height={height} />

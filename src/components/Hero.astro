@@ -1,0 +1,22 @@
+---
+import Tiles from './Tiles.astro';
+interface Props {
+  title: string;
+  lead?: string;
+  bg?: 'aurora' | 'horizon' | 'dusk' | 'sweep';
+  size?: 'lg' | 'md';
+  tiles?: boolean;
+}
+const { title, lead, bg = 'aurora', size = 'lg', tiles = true } = Astro.props;
+---
+<section class:list={['hero', `opd-bg-${bg}`, size === 'md' && 'md']} data-theme="dark">
+  {tiles && <Tiles />}
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow"><slot name="eyebrow" /></p>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
